@@ -10,6 +10,7 @@ import {
   FaEnvelope,
   FaInstagram,
 } from "react-icons/fa";
+import { SITE } from "@/app/seo-config";
 
 export default function Footer() {
   const { dark } = useContext(ThemeContext);
@@ -23,9 +24,9 @@ export default function Footer() {
             <h5 className="footer-title">DermaSuite</h5>
 
             <p className="footer-text">
-              Derma Suite is the best dermatology clinic in Nashik for skin,
-              hair & aesthetic treatments. Visit Dr. Aditi Patil, the trusted
-              skin specialist in Nashik, using modern technology and personalized care.
+              Derma Suite is a dermatology and cosmetology clinic in Nashik
+              for skin, hair & aesthetic treatments, led by Dr. Aditi Patil.
+              The clinic uses modern technology and personalised care.
             </p>
 
             <div className="footer-contact">
@@ -38,7 +39,11 @@ export default function Footer() {
                 draditipatil@outlook.com
               </a>
 
-              <a href="https://maps.google.com" target="_blank">
+              <a
+                href={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <FaMapMarkerAlt /> Office No. 4, Dharmaraj Plaza, Old Gangapur
                 Naka, Beside Adgonkar Gold, Nashik – 422005.
               </a>

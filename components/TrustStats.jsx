@@ -1,37 +1,59 @@
 "use client";
 
 import { Container, Row, Col } from "react-bootstrap";
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-function ScrollCount({ end, suffix = "" }) {
+function CountUp({ end, suffix = "", duration = 1600 }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
+  const started = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (!ref.current) return;
+    const node = ref.current;
+    if (!node) return;
 
-      const rect = ref.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+    let frame;
 
-      const progress = Math.min(
-        Math.max((windowHeight - rect.top) / windowHeight, 0),
-        1
-      );
+    const run = () => {
+      if (started.current) return;
+      started.current = true;
 
-      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-      setCount(Math.floor(eased * end));
+      const startTime = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        setCount(Math.round(eased * end));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("scroll", onScroll);
-    onScroll();
+    if (typeof IntersectionObserver === "undefined") {
+      run();
+      return;
+    }
 
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [end]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          run();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [end, duration]);
 
   return (
     <span ref={ref}>
-      {count.toLocaleString()}
+      {count.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -41,13 +63,13 @@ export default function TrustStats() {
   return (
     <section className="trust-section">
       <Container>
-        <p className="trust-subtitle">BUILD TRUST WITH YOUR PATIENTS</p>
+        <p className="trust-subtitle">OUR CLINIC IN NUMBERS</p>
 
         <Row className="g-4 text-center">
           <Col md={4}>
             <div className="stat-card">
               <h2 className="gradient-text">
-                <ScrollCount end={45} suffix="%" />
+                <CountUp end={44} suffix="%" />
               </h2>
               <p>Improved Skin Outcomes</p>
             </div>
@@ -56,7 +78,7 @@ export default function TrustStats() {
           <Col md={4}>
             <div className="stat-card highlight">
               <h2 className="gradient-text">
-                <ScrollCount end={15500} suffix="+" />
+                <CountUp end={15269} suffix="+" />
               </h2>
               <p>Happy Patients</p>
             </div>
@@ -65,7 +87,7 @@ export default function TrustStats() {
           <Col md={4}>
             <div className="stat-card">
               <h2 className="gradient-text">
-                <ScrollCount end={20} suffix="+" />
+                <CountUp end={19} suffix="+" />
               </h2>
               <p>Advanced Treatments</p>
             </div>

@@ -11,11 +11,11 @@ export default function SurgicalDermatology() {
     {
       title: "Mole & Wart Removal",
       img: "/images/mole-removal.jpg",
-      desc: "Safe removal of moles, warts and skin tags using radiofrequency, cautery or excision.",
+      desc: "Removal of moles, warts and skin tags using radiofrequency, cautery or excision.",
       points: [
         "Quick OPD procedure",
         "Minimal bleeding",
-        "Little to no scar",
+        "Minimal scarring",
         "Same-day discharge",
       ],
     },
@@ -47,7 +47,7 @@ export default function SurgicalDermatology() {
       desc: "Treatment for ingrown nails, nail infections and nail deformities.",
       points: [
         "Pain relief from ingrown nail",
-        "Permanent correction option",
+        "Surgical correction option",
         "Prevents infection spread",
         "Quick recovery",
       ],
@@ -69,9 +69,9 @@ export default function SurgicalDermatology() {
       desc: "Advanced grafting techniques for stable vitiligo patches to restore pigmentation.",
       points: [
         "For stable vitiligo only",
-        "Natural color match",
-        "Long-lasting results",
-        "Performed by specialist",
+        "Aims for a natural colour match",
+        "Aims for lasting repigmentation",
+        "Performed by a qualified doctor",
       ],
     },
   ];
@@ -83,9 +83,9 @@ export default function SurgicalDermatology() {
         <Container>
           <h1 className="hero-title">Dermatosurgery in Nashik</h1>
           <p className="hero-text">
-            Advanced minor skin surgeries at Derma Suite, Nashik — mole & wart
-            removal, nail surgery, scar revision and vitiligo grafting,
-            performed with precision by Dr. Aditi Patil, skin surgery specialist.
+            Minor skin surgery at Derma Suite, Nashik — mole & wart removal,
+            nail surgery, scar revision and vitiligo grafting by Dr. Aditi
+            Patil.
           </p>
         </Container>
       </section>
@@ -157,7 +157,7 @@ export default function SurgicalDermatology() {
               "Minimal downtime",
               "Simple wound care at home",
               "Suture removal in 5–7 days",
-              "Scar care for best cosmetic result",
+              "Scar care for optimal cosmetic outcome",
               "Quick return to daily activities",
             ].map((item, i) => (
               <Col md={4} key={i}>
@@ -173,9 +173,9 @@ export default function SurgicalDermatology() {
       {/* CTA */}
       <section className="cta-section text-center">
         <Container>
-          <h2>Safe & Scar-Minimized Skin Procedures</h2>
+          <h2>Scar-Minimized Skin Procedures</h2>
           <p>
-            Consult our dermatologist for expert surgical removal of skin
+            Consult our dermatologist for surgical removal of skin
             growths and cosmetic skin corrections.
           </p>
           <Link href="/appointment">

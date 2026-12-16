@@ -10,20 +10,20 @@ function createSlug(text: string) {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticUrls = [
-    "",
-    "/about",
-    "/services",
-    "/services/cosmetic-dermatology",
-    "/services/laser-treatment",
-    "/services/medical-dermatology",
-    "/services/surgical-dermatology",
-    "/appointment",
-    "/contact",
-    "/gallery",
+    "/",
+    "/about/",
+    "/services/",
+    "/services/cosmetic-dermatology/",
+    "/services/laser-treatment/",
+    "/services/medical-dermatology/",
+    "/services/surgical-dermatology/",
+    "/appointment/",
+    "/contact/",
+    "/gallery/",
   ];
 
   const serviceUrls = servicesData.map((service) => ({
-    url: `${SITE.url}/services/${createSlug(service.title)}`,
+    url: `${SITE.url}/services/${createSlug(service.title)}/`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE.url}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
 
   return [...staticRoutes, ...serviceUrls];

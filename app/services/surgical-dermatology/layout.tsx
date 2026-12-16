@@ -1,7 +1,7 @@
 import { buildOpenGraph } from "../../seo-config";
 
 export const metadata = {
-  title: "Dermatosurgery in Nashik | Minor Skin Surgery Specialist",
+  title: "Dermatosurgery in Nashik | Minor Skin Surgery",
   description:
     "Minor skin surgery in Nashik at Derma Suite — mole & wart removal, cyst removal, nail surgery, keloid & scar revision, vitiligo grafting by Dr. Aditi Patil.",
   keywords: [
@@ -14,7 +14,7 @@ export const metadata = {
   ],
   alternates: { canonical: "/services/surgical-dermatology" },
   openGraph: buildOpenGraph({
-    title: "Dermatosurgery in Nashik | Minor Skin Surgery Specialist",
+    title: "Dermatosurgery in Nashik | Minor Skin Surgery",
     description:
       "Minor skin surgery in Nashik at Derma Suite — mole & wart removal, nail surgery, keloid & scar revision, vitiligo grafting.",
     path: "/services/surgical-dermatology",

@@ -23,7 +23,7 @@ export default function Appointment() {
           <Card.Body className="p-4 p-md-5">
 
             <div className="text-center mb-4">
-              <h2 className="fw-bold text-primary">Book Appointment with the Best Dermatologist in Nashik</h2>
+              <h1 className="fw-bold text-primary">Book an Appointment with Dr. Aditi Patil</h1>
               <p className="text-muted">
                 Schedule your skin, hair or cosmetic consultation with Dr. Aditi Patil
               </p>

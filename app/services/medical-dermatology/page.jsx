@@ -44,7 +44,7 @@ export default function MedicalDermatology() {
     {
       title: "Fungal Infections",
       img: "/images/fungal.jpg",
-      desc: "Effective treatment for ringworm, dandruff, nail fungus and other recurrent fungal infections.",
+      desc: "Treatment for ringworm, dandruff, nail fungus and other recurrent fungal infections.",
       points: [
         "Eliminates infection source",
         "Prevents recurrence",
@@ -83,10 +83,9 @@ export default function MedicalDermatology() {
         <Container>
           <h1 className="hero-title">Medical Dermatology in Nashik</h1>
           <p className="hero-text">
-            Comprehensive diagnosis and treatment of skin, hair and nail
-            disorders by Dr. Aditi Patil, the best skin doctor in Nashik, using
-            evidence-based medical dermatology and advanced therapies at Derma
-            Suite.
+            Diagnosis and treatment of skin, hair and nail disorders by Dr.
+            Aditi Patil, using evidence-based medical dermatology at Derma
+            Suite, Nashik.
           </p>
         </Container>
       </section>
@@ -174,9 +173,9 @@ export default function MedicalDermatology() {
       {/* CTA */}
       <section className="cta-section text-center">
         <Container>
-          <h2>Healthy Skin Starts with Expert Care</h2>
+          <h2>Healthy Skin Starts with Professional Care</h2>
           <p>
-            Book a consultation for accurate diagnosis and effective medical
+            Book a consultation for accurate diagnosis and appropriate medical
             dermatology treatment tailored to your condition.
           </p>
           <Link href="/appointment">

@@ -3,10 +3,10 @@ import { buildOpenGraph } from "../../seo-config";
 export const metadata = {
   title: "Medical Dermatology in Nashik | Skin Specialist Treatment",
   description:
-    "Medical dermatology treatment in Nashik by Dr. Aditi Patil. Best skin specialist for acne, eczema, psoriasis, fungal infections, hair loss & vitiligo at Derma Suite.",
+    "Medical dermatology treatment in Nashik by Dr. Aditi Patil for acne, eczema, psoriasis, fungal infections, hair loss and vitiligo at Derma Suite.",
   keywords: [
     "skin specialist in Nashik",
-    "best dermatologist in Nashik",
+    "dermatologist in Nashik",
     "acne treatment Nashik",
     "eczema treatment Nashik",
     "psoriasis treatment Nashik",

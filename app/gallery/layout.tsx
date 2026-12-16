@@ -1,19 +1,19 @@
 import { buildOpenGraph } from "../seo-config";
 
 export const metadata = {
-  title: "Gallery | Derma Suite Skin Clinic Nashik",
+  title: "Gallery",
   description:
-    "See clinic photos, treatments in action and patient results at Derma Suite — best dermatology clinic in Nashik by Dr. Aditi Patil, skin specialist.",
+    "View photos of Derma Suite dermatology clinic in Nashik, including the clinic facilities and treatment rooms, by Dr. Aditi Patil.",
   keywords: [
     "Derma Suite gallery",
     "dermatology clinic photos Nashik",
-    "skin clinic Nashik before after",
+    "skin clinic Nashik photos",
   ],
   alternates: { canonical: "/gallery" },
   openGraph: buildOpenGraph({
-    title: "Gallery | Derma Suite Skin Clinic Nashik",
+    title: "Gallery",
     description:
-      "See clinic photos, treatments in action and patient results at Derma Suite, Nashik.",
+      "View photos of Derma Suite dermatology clinic in Nashik, including clinic facilities and treatment rooms.",
     path: "/gallery",
   }),
 };

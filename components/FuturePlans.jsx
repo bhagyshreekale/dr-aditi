@@ -7,7 +7,7 @@ const plans = [
     tag: "Coming Soon", tagClass: "tagBlue", emoji: "👨",
     title: "Men's Aesthetics",
     subtitle: "Skin has no gender. Neither does great care.",
-    description: "Men's skin is structurally different — thicker, oilier, and subject to daily shaving trauma. Dr. Patil's Men's Aesthetics programme is designed for male skin concerns with no-fuss routines and real results.",
+    description: "Men's skin is structurally different — thicker, oilier, and subject to daily shaving trauma. Dr. Patil's Men's Aesthetics programme is designed for male skin concerns with simple routines and practical skin care.",
     services: ["Acne & Oiliness Control", "Beard & Scalp Care (PRP)", "Under-eye Correction", "Anti-ageing Injectables", "Laser Hair Removal", "Men's Skin Care Kits"],
     cta: "Join the Waitlist",
     cardClass: "cardBlue", ctaClass: "ctaBlue", dotClass: "dotBlue",

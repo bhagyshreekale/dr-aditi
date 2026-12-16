@@ -12,8 +12,8 @@ const trends = [
     readTime: "5 min read", emoji: "",
   },
   {
-    tag: "Expert Take", tagClass: "tagViolet",
-    title: "Pre-juvenation: Why Your 20s Are the Best Time to Think About Ageing",
+    tag: "Dr. Patil's Take", tagClass: "tagViolet",
+    title: "Pre-juvenation: Why Your 20s Are a Good Time to Think About Ageing",
     summary: "Pre-juvenation is the shift from treating ageing to preventing it. Starting low-dose Botox, SPF habits, and collagen-boosting treatments in your 20s means slower, more graceful ageing in your 40s.",
     tweet: "Pre-juvenation isn't about looking frozen at 25.\nIt's about building habits so your skin ages on your terms.",
     readTime: "6 min read", emoji: "",
@@ -28,9 +28,9 @@ const trends = [
 ];
 
 const hacks = [
-  { number: "01", text: "Apply moisturiser on damp skin, not dry. You lock in 40% more hydration." },
-  { number: "02", text: "Switch to a silk pillowcase — reduces friction lines and moisture loss overnight." },
-  { number: "03", text: "Niacinamide before makeup, not after. It controls oil for 6+ hours when applied correctly." },
+  { number: "01", text: "Apply moisturiser on damp skin, not dry, to help lock in hydration." },
+  { number: "02", text: "A silk pillowcase may help reduce friction lines and moisture loss overnight." },
+  { number: "03", text: "Apply niacinamide before makeup, not after, so it can help control oil through the day." },
   { number: "04", text: "Apply SPF on your hands and neck too — these areas age fastest and are almost always forgotten." },
   { number: "05", text: "The 60-second rule: massage cleanser for a full minute before rinsing. Most people under-cleanse." },
   { number: "06", text: "Patch test every new product on your inner arm for 48 hours before using it on your face." },

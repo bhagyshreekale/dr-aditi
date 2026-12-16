@@ -34,7 +34,7 @@ image: "../../images/services/glow-peel.webp",
 description:
 "Glow peel is a gentle chemical exfoliation designed to brighten dull skin and improve overall skin tone. It removes dead skin cells and stimulates fresh skin renewal.",
 benefits: [
-"Instant glowing skin",
+"Glowing skin",
 "Improves skin tone",
 "Removes dead skin cells",
 "Enhances skin brightness"
@@ -56,11 +56,11 @@ idealFor: ["Dull skin", "Uneven tone"]
 title: "Party peel",
 image: "../../images/services/party-peel.webp",
 description:
-"Party peel is a quick skin rejuvenation treatment designed to give instant glow before special events.",
+"Party peel is a quick skin rejuvenation treatment designed to give a fresh glow before special events.",
 benefits: [
-"Instant glow",
+"Quick glow",
 "Improves skin brightness",
-"No downtime"
+"Minimal downtime"
 ],
 disadvantages: [
 "Results temporary"
@@ -122,10 +122,10 @@ idealFor: ["Aging skin"]
   title: "Dermaplaning",
 image: "../../images/services/dermaplaning.webp",
   description:
-    "Dermaplaning is a safe and highly effective physical exfoliation procedure. It involves using a specialized surgical scalpel to gently scrape away the top layer of dead skin cells along with fine vellus hair (peach fuzz), revealing a smoother, brighter complexion.",
+    "Dermaplaning is a physical exfoliation procedure. It involves using a specialized surgical scalpel to gently scrape away the top layer of dead skin cells along with fine vellus hair (peach fuzz), revealing a smoother, brighter complexion.",
   benefits: [
     "Removes fine vellus hair (peach fuzz)",
-    "Provides instant skin brightening",
+    "Provides temporary skin brightening",
     "Creates a smooth surface for makeup application",
     "Increases absorption of skincare products",
     "Reduces the appearance of fine lines"
@@ -148,7 +148,7 @@ image: "../../images/services/dermaplaning.webp",
   title: "Phenol peel",
 image: "../../images/services/phenol-peel.webp",
   description:
-    "Phenol peel is the strongest type of chemical peel, penetrating deep into the dermal layers to treat severe skin concerns. It is highly effective for deep wrinkles, significant sun damage, and precancerous skin growths, essentially 'resetting' the skin's texture.",
+    "Phenol peel is a strong type of chemical peel, penetrating deep into the dermal layers to treat severe skin concerns. It is used for deep wrinkles, significant sun damage, and precancerous skin growths, essentially 'resetting' the skin's texture.",
   benefits: [
     "Dramatic reduction of deep wrinkles",
     "Corrects severe sun damage and age spots",
@@ -204,7 +204,7 @@ image: "../../images/services/phenol-peel.webp",
   title: "Body peel",
   image: "../../images/services/body-peel.webp",
   description:
-    "A Body peel involves the application of chemical exfoliants to larger areas of the body, such as the back, arms, legs, or chest. It effectively treats body acne, keratosis pilaris (chicken skin), and tanning, leaving the skin on your body as smooth and radiant as your face.",
+    "A Body peel involves the application of chemical exfoliants to larger areas of the body, such as the back, arms, legs, or chest. It treats body acne, keratosis pilaris (chicken skin), and tanning, leaving the skin on your body smoother and more radiant.",
   benefits: [
     "Treats body acne and 'bacne'",
     "Smooths Keratosis Pilaris (rough bumps)",
@@ -237,7 +237,7 @@ image: "../../images/services/phenol-peel.webp",
     "Removes blackheads and whiteheads",
     "Clears surface dirt and pollutants",
     "Prevents future acne breakouts",
-    "Instantly refreshes tired skin",
+    "Refreshes tired skin",
     "Improves skin breathability"
   ],
   disadvantages: [
@@ -261,7 +261,7 @@ description:
 "Hydrafacial is an advanced facial treatment that deeply cleanses, exfoliates and hydrates the skin using vortex technology.",
 benefits: [
 "Deep skin cleansing",
-"Instant glow",
+"Quick glow",
 "Hydrates skin",
 "Removes blackheads"
 ],
@@ -280,9 +280,9 @@ idealFor: ["All skin types"]
   title: "Oxygenofacial",
   image: "../../images/services/oxygenofacial.webp",
   description:
-    "An Oxygenofacial is a non-invasive treatment that delivers highly concentrated oxygen molecules and a specialized serum of vitamins and antioxidants directly into the skin. This 'airbrushed' delivery system hydrates the skin instantly and stimulates the renewal of cells for a plump, dewy look.",
+    "An Oxygenofacial is a non-invasive treatment that delivers concentrated oxygen and a specialized serum of vitamins and antioxidants to the skin. This 'airbrushed' delivery system hydrates the skin and supports cell renewal for a plump, dewy look.",
   benefits: [
-    "Provides an instant 'red carpet' glow",
+    "Provides a fresh, event-ready glow",
     "Deeply hydrates and plumps the skin",
     "Calms skin inflammation and redness",
     "Improves blood circulation in facial tissues",
@@ -356,7 +356,7 @@ idealFor: ["Skin rejuvenation"]
   title: "Fire & Ice facials",
   image: "../../images/services/fire-&-ice.webp",
   description:
-    "The Fire & Ice facial is a clinical-grade treatment designed to rapidly and safely resurface the skin. The 'Fire' portion is an intensive resurfacing mask that heats the skin, while the 'Ice' portion is a rejuvenating mask that cools and hydrates, resulting in a smooth, polished complexion without any downtime.",
+    "The Fire & Ice facial is a clinical-grade treatment designed to resurface the skin. The 'Fire' portion is an intensive resurfacing mask that heats the skin, while the 'Ice' portion is a rejuvenating mask that cools and hydrates, resulting in a smooth, polished complexion with minimal downtime.",
   benefits: [
     "Reduces the appearance of fine lines and wrinkles",
     "Deeply cleanses clogged pores",
@@ -386,7 +386,7 @@ image: "../../images/services/hair-transplant.webp",
 description:
 "Hair transplant is a surgical procedure that restores hair in bald areas using healthy hair follicles from the donor area.",
 benefits: [
-"Permanent hair growth",
+"Long-term hair growth",
 "Natural looking results",
 "Improves confidence"
 ],
@@ -485,7 +485,7 @@ idealFor: ["Hair thinning"]
   title: "Micropigmentation scalp",
   image: "../../images/services/smp.webp",
   description:
-    "Scalp Micropigmentation (SMP) is a non-surgical cosmetic treatment that uses highly specialized equipment and techniques to inject medical-grade pigment into the scalp. This creates the appearance of tiny hair follicles, effectively mimicking a closely shaved head or adding density to thinning areas.",
+    "Scalp Micropigmentation (SMP) is a non-surgical cosmetic treatment that uses specialized equipment and techniques to inject medical-grade pigment into the scalp. This creates the appearance of tiny hair follicles, mimicking a closely shaved head or adding density to thinning areas.",
   benefits: [
     "Creates a natural-looking hairline",
     "Restores the look of hair density in thinning areas",
@@ -545,7 +545,7 @@ idealFor: ["Hair thinning"]
   description:
     "The Q-switch laser is a non-invasive technology that delivers high-intensity light pulses in billionths of a second. This energy shatters excess skin pigment (melanin) or tattoo ink into tiny particles without damaging the surrounding skin. It is the gold standard for treating deep-seated pigmentation and achieving a laser carbon peel 'Hollywood' glow.",
   benefits: [
-    "Effectively removes stubborn tattoos",
+    "Removes stubborn tattoos",
     "Lightens deep pigmentation like Melasma and Freckles",
     "Evens out skin tone and reduces birthmarks",
     "Minimizes enlarged pores and fine lines",
@@ -570,11 +570,11 @@ idealFor: ["Hair thinning"]
 title: "Laser hair reduction",
 image: "../../images/services/laser.webp",
 description:
-"Laser hair reduction uses advanced laser technology to permanently reduce unwanted hair growth.",
+"Laser hair reduction uses laser technology to reduce unwanted hair growth over a course of sessions.",
 benefits: [
 "Long term hair reduction",
 "Smooth skin",
-"Safe treatment"
+"Performed after skin assessment"
 ],
 disadvantages: [
 "Multiple sessions required"
@@ -617,11 +617,11 @@ idealFor: ["Acne scars", "Wrinkles"]
   description:
     "RF cautery uses high-frequency radio waves to perform precise surgical removal of unwanted skin growths. The energy creates heat to vaporize the tissue with minimal damage to the surrounding skin, allowing for bloodless removal of lesions and faster healing compared to traditional surgical methods.",
   benefits: [
-    "Quick and effective removal of skin growths",
-    "Minimal bleeding due to instant cauterization",
+    "Quick removal of skin growths",
+    "Minimal bleeding due to cauterization",
     "High precision with minimal scarring",
     "Low risk of infection",
-    "Short procedure time with instant results"
+    "Short procedure time; results visible after the procedure"
   ],
   disadvantages: [
     "Formation of a small scab at the site",
@@ -642,7 +642,7 @@ idealFor: ["Acne scars", "Wrinkles"]
   title: "Dermaroller",
   image: "../../images/services/dermaroller.webp",
   description:
-    "Dermaroller is a microneedling device featuring hundreds of tiny medical-grade needles. As it rolls over the skin, it creates controlled micro-injuries that trigger the body's natural healing response. This process stimulates the production of collagen and elastin, effectively resurfacing the skin from within.",
+    "Dermaroller is a microneedling device featuring hundreds of tiny medical-grade needles. As it rolls over the skin, it creates controlled micro-injuries that trigger the body's natural healing response. This process stimulates the production of collagen and elastin, resurfacing the skin from within.",
   benefits: [
     "Dramatically improves acne scarring",
     "Reduces the appearance of fine lines and wrinkles",
@@ -676,7 +676,7 @@ idealFor: ["Acne scars", "Wrinkles"]
     "Sharpens the jawline and reduces double chin",
     "Lifts sagging eyelids and eyebrows",
     "Smoothens wrinkles and fine lines",
-    "Long-lasting results with zero downtime"
+    "Long-lasting results with minimal downtime"
   ],
   disadvantages: [
     "Mild aching or tingling sensation during treatment",
@@ -703,7 +703,7 @@ idealFor: ["Acne scars", "Wrinkles"]
     "Reduces stubborn fat pockets resistant to diet and exercise",
     "Contours the jawline and reduces double chins",
     "No surgical incisions or general anesthesia required",
-    "Permanently destroys treated fat cells",
+    "Destroys treated fat cells, which are cleared by the body",
     "Minimal downtime compared to liposuction"
   ],
   disadvantages: [
@@ -726,13 +726,12 @@ idealFor: ["Acne scars", "Wrinkles"]
   title: "IV Glutathione",
   image: "../../images/services/iv-glutathione.webp",
   description:
-    "IV Glutathione therapy delivers a high dose of the body's 'master antioxidant' directly into the bloodstream for 100% absorption. This treatment works by inhibiting the enzyme tyrosinase, which produces melanin, leading to systemic skin brightening, detoxification of the liver, and a significant boost in overall skin radiance.",
+    "IV Glutathione therapy delivers glutathione directly into the bloodstream. It is used in some dermatology settings as part of skin-brightening protocols. Response varies between individuals, and treatment is given only after medical assessment.",
   benefits: [
-    "Brightens skin tone evenly across the whole body",
-    "Reduces oxidative stress and detoxifies cells",
-    "Fades dark spots, melasma, and hyperpigmentation",
-    "Boosts the immune system and energy levels",
-    "Promotes a healthy, 'lit-from-within' glow"
+    "May help improve uneven skin tone",
+    "Provides antioxidant support",
+    "May help reduce the appearance of dark spots and pigmentation",
+    "Given under medical supervision after assessment"
   ],
   disadvantages: [
     "Requires an intravenous (IV) line",
@@ -806,7 +805,7 @@ image: "../../images/services/fillers.webp",
 description:
 "Dermal fillers restore lost volume, enhance facial contours and improve wrinkles.",
 benefits: [
-"Instant results",
+"Results visible after the procedure",
 "Improves facial volume",
 "Enhances lips and cheeks"
 ],
@@ -835,7 +834,7 @@ idealFor: ["Facial volume loss"]
   ],
   disadvantages: [
     "Temporary small bumps at injection points (subside in 24 hours)",
-    "Requires a two-part initial treatment for best results",
+    "Requires a two-part initial treatment for optimal results",
     "Mild tenderness or bruising"
   ],
   aftercare: [
@@ -855,7 +854,7 @@ idealFor: ["Facial volume loss"]
     "Platelet-Rich Plasma (PRP) therapy involves extracting a small amount of your own blood, processing it to concentrate the platelets, and reinjecting it into the skin or scalp. These platelets release essential growth factors that accelerate tissue repair, stimulate collagen production, and revitalize dormant hair follicles.",
   benefits: [
     "Naturally stimulates collagen and elastin production",
-    "Effective for reducing dark circles and under-eye hollows",
+    "Used for reducing dark circles and under-eye hollows",
     "Promotes hair regrowth and increases hair density",
     "Uses your own blood, eliminating the risk of allergic reactions",
     "Improves overall skin texture and tone"
@@ -940,7 +939,7 @@ idealFor: ["Facial volume loss"]
   benefits: [
     "Greater precision in hard-to-reach areas like the nose and eyes",
     "Minimizes fine lines, wrinkles, and deep acne scars",
-    "Highly effective for treating surgical or traumatic scars",
+    "Used for treating surgical or traumatic scars",
     "Adjustable needle depth for customized treatment of different zones",
     "Less epidermal damage and shorter recovery time than rolling"
   ],
@@ -992,10 +991,10 @@ idealFor: ["Facial volume loss"]
   title: "Nail surgery",
   image: "../../images/services/nail-surgery.webp",
   description:
-    "Nail surgery is a minor dermatological procedure performed to treat chronic or painful nail conditions. The most common form is a partial or total nail avulsion, where a portion or the entirety of the nail plate is removed under local anesthesia. For permanent solutions to ingrown nails, chemical matricectomy using phenol is often used to prevent the problematic edge from regrowing.",
+    "Nail surgery is a minor dermatological procedure performed to treat chronic or painful nail conditions. The most common form is a partial or total nail avulsion, where a portion or the entirety of the nail plate is removed under local anesthesia. For long-term correction of ingrown nails, chemical matricectomy using phenol is often used to prevent the problematic edge from regrowing.",
   benefits: [
     "Provides immediate relief from chronic pain and pressure",
-    "Permanently resolves recurring ingrown toenails",
+    "Long-term resolution of recurring ingrown toenails",
     "Treats underlying fungal infections that are resistant to topical therapy",
     "Allows for biopsy and diagnosis of suspicious nail bed lesions",
     "Prevents secondary bacterial infections (paronychia)"
@@ -1021,8 +1020,8 @@ idealFor: ["Facial volume loss"]
   description:
     "Dermatosurgery involves specialized surgical procedures to treat or improve skin conditions that cannot be addressed by topicals alone. This includes subcision and punch grafting for deep acne scars, melanocyte transplantation for stable vitiligo, and surgical excision or cautery for skin growths and earlobe repairs. These procedures focus on restoring the skin's functional and aesthetic integrity with minimal scarring.",
   benefits: [
-    "Provides permanent solutions for deep-seated skin defects",
-    "Highly effective for 'frozen' or stable vitiligo patches",
+    "Surgical correction for deep-seated skin defects",
+    "Used for 'frozen' or stable vitiligo patches",
     "Physically releases scar tissue to smooth deep acne depressions",
     "Restores earlobe aesthetics (ear-hole repair) without visible stitches",
     "Quick and curative removal of benign skin tumors or tags"
@@ -1079,7 +1078,7 @@ idealFor: ["Facial volume loss"]
   benefits: [
     "Provides a definitive medical diagnosis for skin concerns",
     "Essential for the early detection of skin cancers",
-    "Guides the most effective treatment plan for chronic rashes",
+    "Guides the treatment plan for chronic rashes",
     "Quick procedure performed under local anesthesia",
     "Minimal scarring with modern dermatological techniques"
   ],

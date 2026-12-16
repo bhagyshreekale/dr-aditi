@@ -2,11 +2,9 @@
 
 import { Container, Row, Col, Button, Card } from "react-bootstrap";
 import Link from "next/link";
-import TestimonialSlider from "@/components/TestimonialSlider";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import TrustStats from "@/components/TrustStats";
 import FeedbackForm from "../components/FeedbackForm";
-import BeforeAfterGallery from '@/components/BeforeAfterGallery'
 import SkinSchool from '@/components/SkinSchool'
 import TrendsSection from '@/components/TrendsSection'
 export default function Home() {
@@ -21,7 +19,7 @@ export default function Home() {
     {
       title: "Laser Treatment",
       description:
-        "Safe and effective laser procedures for pigmentation, scars, and hair removal.",
+        "Laser procedures for pigmentation, scars, and hair reduction.",
       image: "/images/services/laser.webp",
       link: "/services/laser-treatment",
     },
@@ -34,7 +32,7 @@ export default function Home() {
     },
     {
       title: "Acne & Scar Treatment",
-      description: "Customized acne solutions with scar reduction treatments.",
+      description:         "Customised acne treatment plans and scar reduction procedures.",
       image: "/images/services/acne-scar.webp",
       link: "/services/medical-dermatology",
     },
@@ -61,13 +59,13 @@ export default function Home() {
         <div className="funnel-content-left">
           
 <h1 className="hero-title">
-  Best Dermatologist in Nashik
+  Dermatologist in Nashik
   <br />
-  Expert Skin & Hair Care
+  Skin, Hair & Aesthetic Care
 </h1>
 
 <p className="hero-subtitle">
-  <b>Derma Suite</b> is the leading skin clinic in Nashik offering advanced treatments for skin, hair, and cosmetic concerns with modern technology and expert care by <b>Dr. Aditi Patil</b>, the best skin specialist in Nashik.
+  <b>Derma Suite</b> is a dermatology and cosmetology clinic in Nashik offering treatment for skin, hair, and cosmetic concerns with modern technology, led by <b>Dr. Aditi Patil</b> (MBBS, DDVL).
 </p>
 
         </div>
@@ -136,15 +134,14 @@ export default function Home() {
             <Col lg={6}>
               <span className="about-subtitle">ABOUT US</span>
 
-              <h5 className="about-title">Meet Your Skin Specialist in Nashik</h5>
+              <h5 className="about-title">Meet Your Dermatologist in Nashik</h5>
 
               <p className="about-text">
-                <strong>Dr. Aditi Patil</strong> is the best dermatologist in
-                Nashik with special interest and expertise in cosmetic
-                dermatology including skin, hair and nail treatments. She
-                focuses on providing safe, personalised and evidence-based
-                dermatological care using modern technology and advanced
-                treatment methods.
+                <strong>Dr. Aditi Patil</strong> is a dermatologist in Nashik
+                with a special interest in cosmetic dermatology, including
+                skin, hair and nail treatments. She focuses on providing
+                personalised and evidence-based dermatological care using
+                modern technology and established treatment methods.
               </p>
 
               <p className="about-text">
@@ -200,7 +197,7 @@ export default function Home() {
         <div className="info-container">
           {/* SECTION HEADER */}
           <div className="info-header">
-            <h2>Trusted Skin Clinic in Nashik</h2>
+            <h2>Dermatology Clinic in Nashik</h2>
             <p className="subtitle">Believe in yourself & Stay Beautiful!</p>
           </div>
 
@@ -283,7 +280,7 @@ export default function Home() {
                 <div className="philosophy-card">
                   <h5>01. Science-Based Care</h5>
                   <p>
-                    Evidence-driven dermatology using advanced US-FDA approved
+                    Evidence-informed dermatology using modern treatment
                     technology.
                   </p>
                 </div>
@@ -297,8 +294,8 @@ export default function Home() {
                 </div>
 
                 <div className="philosophy-card">
-                  <h5>03. Subtle & Natural Results</h5>
-                  <p>Focused on enhancing your beauty — never overdoing it.</p>
+                  <h5>03. Natural-Looking Outcomes</h5>
+                  <p>Focused on enhancing your appearance without overdoing it.</p>
                 </div>
               </div>
             </Col>
@@ -318,11 +315,11 @@ export default function Home() {
               </h2>
 
               <p className="cta-text">
-                Book your consultation with <b>Dr. Aditi Patil</b>, the best
-                skin doctor in Nashik. Our expert team is here to understand
-                your skin, hair, or aesthetic concerns and recommend the most
-                effective treatment plan tailored to your needs. Get natural,
-                lasting results with care you can trust at Derma Suite.
+                Book your consultation with <b>Dr. Aditi Patil</b>, dermatologist
+                in Nashik. Our team will understand your skin, hair, or
+                aesthetic concerns and discuss a suitable treatment plan. Care
+                at Derma Suite is personalised and based on your clinical
+                assessment.
               </p>
             </Col>
 
@@ -338,9 +335,6 @@ export default function Home() {
 
        <TrendsSection/>
       <SkinSchool/>
-
-      <TestimonialSlider />
-<BeforeAfterGallery/>
 
 <FeedbackForm/>
     </main>

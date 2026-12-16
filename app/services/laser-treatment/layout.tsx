@@ -9,7 +9,7 @@ export const metadata = {
     "laser hair removal Nashik",
     "laser pigmentation treatment Nashik",
     "laser acne scar treatment Nashik",
-    "best laser clinic Nashik",
+    "laser clinic Nashik",
   ],
   alternates: { canonical: "/services/laser-treatment" },
   openGraph: buildOpenGraph({

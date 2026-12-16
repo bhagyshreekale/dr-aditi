@@ -11,10 +11,10 @@ const playlists = [
 ];
 
 const videos = [
-  { title: "I Tried Skin Cycling for 60 Days — Here's What Actually Happened", duration: "12:34", views: "48K views", tag: "Trending", tagClass: "tagRed" },
-  { title: "The Truth About Vitamin C Serums (A Dermatologist Explains)", duration: "9:18", views: "31K views", tag: "Education", tagClass: "tagGray" },
-  { title: "Chemical Peel vs Laser — Which One Is Right for You?", duration: "14:52", views: "62K views", tag: "Popular", tagClass: "tagAmber" },
-  { title: "Why Your Moisturiser Isn't Working (And What to Use Instead)", duration: "8:05", views: "27K views", tag: "Tips", tagClass: "tagGray" },
+  { title: "I Tried Skin Cycling for 60 Days — Here's What Actually Happened", duration: "12:34", tag: "Education", tagClass: "tagRed" },
+  { title: "The Truth About Vitamin C Serums (A Dermatologist Explains)", duration: "9:18", tag: "Education", tagClass: "tagGray" },
+  { title: "Chemical Peel vs Laser — Which One Is Right for You?", duration: "14:52", tag: "Procedure", tagClass: "tagAmber" },
+  { title: "Why Your Moisturiser Isn't Working (And What to Use Instead)", duration: "8:05", tag: "Skin Care", tagClass: "tagGray" },
 ];
 
 export default function SkinSchool() {
@@ -55,7 +55,7 @@ export default function SkinSchool() {
         </Row>
 
         {/* Videos */}
-        <p className={styles.sectionLabel}>Trending Videos</p>
+        <p className={styles.sectionLabel}>Videos</p>
         <Row className="g-3">
           {videos.map((v, i) => (
             <Col key={i} xs={12} sm={6}>
@@ -68,7 +68,7 @@ export default function SkinSchool() {
                 <div className={styles.videoInfo}>
                   <span className={`${styles.videoTag} ${styles[v.tagClass]}`}>{v.tag}</span>
                   <p className={styles.videoTitle}>{v.title}</p>
-                  <p className={styles.videoMeta}>{v.views} · {v.duration}</p>
+                  <p className={styles.videoMeta}>{v.duration}</p>
                 </div>
               </div>
             </Col>
@@ -76,7 +76,7 @@ export default function SkinSchool() {
         </Row>
 
         <div className={styles.bottomCta}>
-          <p className={styles.bottomCtaText}>Watch free. Learn from a dermatologist. Glow for life.</p>
+          <p className={styles.bottomCtaText}>Watch free. Learn evidence-based skin care.</p>
           <a href="https://youtube.com/@draditipatil" target="_blank" rel="noopener noreferrer" className={styles.viewAllBtn}>
             View All Episodes →
           </a>

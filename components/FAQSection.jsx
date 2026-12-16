@@ -50,7 +50,7 @@ const faqs = [
     categoryClass: "bg-gray-100 text-gray-600",
     question: "Does the clinic accept insurance?",
     answer:
-      "We work with most major health insurance providers. Please carry your insurance card and a referral letter if required. Cosmetic procedures are generally not covered by insurance. Contact our front desk for a full list of accepted insurers.",
+      "Please carry your insurance card and a referral letter if required. Cosmetic procedures are generally not covered by insurance. Contact our front desk to confirm accepted insurers and billing details.",
   },
   {
     category: "Safety",
@@ -86,8 +86,8 @@ export default function FAQSection() {
           </h2>
           <div className="mx-auto my-4 h-px w-10 bg-rose-200" />
           <p className="mx-auto max-w-lg text-sm leading-relaxed text-gray-500 md:text-base">
-            Consultant Dermatologist &amp; Skin Care Specialist — answers to the
-            questions we hear most often.
+            Dr. Aditi Patil, MBBS, DDVL — answers to the questions we hear most
+            often.
           </p>
         </div>
 

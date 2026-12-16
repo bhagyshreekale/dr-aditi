@@ -1,15 +1,15 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { CheckCircleFill } from "react-bootstrap-icons";
 import FuturePlans from '@/components/FuturePlans'
-import { buildOpenGraph } from "../seo-config";
+import { SITE, buildOpenGraph } from "../seo-config";
 
 export const metadata = {
-  title: "About Dr. Aditi Patil — Best Dermatologist in Nashik",
+  title: "About Dr. Aditi Patil — Dermatologist in Nashik",
   description:
-    "Meet Dr. Aditi Patil, the best dermatologist and skin specialist in Nashik. Expert in cosmetic dermatology, hair transplant, laser treatments and skin care at Derma Suite Clinic.",
+    "Meet Dr. Aditi Patil (MBBS, DDVL), a dermatologist in Nashik at Derma Suite Clinic offering medical dermatology, cosmetic dermatology, laser and hair treatments.",
   keywords: [
     "about Dr Aditi Patil",
-    "best dermatologist in Nashik",
+    "dermatologist in Nashik",
     "skin specialist Nashik",
     "cosmetic dermatologist Nashik",
     "Dr. Aditi Patil qualifications",
@@ -17,9 +17,9 @@ export const metadata = {
   ],
   alternates: { canonical: "/about" },
   openGraph: buildOpenGraph({
-    title: "About Dr. Aditi Patil — Best Dermatologist in Nashik",
+    title: "About Dr. Aditi Patil — Dermatologist in Nashik",
     description:
-      "Meet Dr. Aditi Patil, the best dermatologist and skin specialist in Nashik. Expert in cosmetic dermatology, hair transplant, laser treatments and skin care.",
+      "Meet Dr. Aditi Patil (MBBS, DDVL), a dermatologist in Nashik at Derma Suite Clinic offering medical, cosmetic, laser and hair treatments.",
     path: "/about",
   }),
 };
@@ -35,15 +35,16 @@ export default function About() {
             <Col lg={6}>
               <span className="about-subtitle">ABOUT US</span>
 
-              <h5 className="about-title">Meet the Best Skin Specialist in Nashik</h5>
+              <h1 className="about-title">
+                About Dr. Aditi Patil, Dermatologist in Nashik
+              </h1>
 
               <p className="about-text">
-                <strong>Dr. Aditi Patil</strong> is a leading dermatologist in
-                Nashik with special interest and expertise in cosmetic
-                dermatology including skin, hair and nail treatments. She
-                focuses on providing safe, personalised and evidence-based
-                dermatological care using modern technology and advanced
-                treatment methods.
+                <strong>Dr. Aditi Patil</strong> is a dermatologist in Nashik
+                with a special interest in cosmetic dermatology, including
+                skin, hair and nail treatments. She focuses on providing
+                personalised and evidence-based dermatological care using
+                modern technology and established treatment methods.
               </p>
 
               <p className="about-text">
@@ -74,10 +75,18 @@ export default function About() {
                   (IADVL)
                 </strong>{" "}
                 and a lifetime member of the
-                <strong> Nashik Dermatology Association</strong>, and is
-                registered with the <strong>Maharashtra Medical Council</strong>
-                . She has also completed the{" "}
+                <strong> Nashik Dermatology Association</strong>. She has also
+                completed the{" "}
                 <strong>HIV-ART Induction Course approved by NACO</strong>.
+              </p>
+
+              <p className="about-text">
+                <strong>Registration:</strong> {SITE.registrationStatus} with
+                the {SITE.registrationAuthority}
+                {SITE.registrationNumber
+                  ? ` (Reg. No. ${SITE.registrationNumber})`
+                  : ""}
+                .
               </p>
             </Col>
 
@@ -120,7 +129,7 @@ export default function About() {
             <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <h5>Expert Medical Foundation</h5>
+                <h5>Medical Foundation</h5>
                 <p>
                   Strong academic background with MBBS & DDVL and advanced
                   training in laser and dermatosurgery.
@@ -133,8 +142,8 @@ export default function About() {
               <div className="timeline-content">
                 <h5>Modern Technology</h5>
                 <p>
-                  Use of US-FDA approved devices and evidence-based
-                  dermatological treatments.
+                  Use of modern dermatology equipment and evidence-based
+                  treatment protocols.
                 </p>
               </div>
             </div>
@@ -153,10 +162,10 @@ export default function About() {
             <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-content">
-                <h5>Natural & Long-Lasting Results</h5>
+                <h5>Natural-Looking Outcomes</h5>
                 <p>
-                  Focused on enhancing your natural beauty while maintaining
-                  skin health and safety.
+                  Focused on enhancing your natural appearance while
+                  maintaining skin health and safety.
                 </p>
               </div>
             </div>
@@ -212,15 +221,14 @@ export default function About() {
             <span className="about-label">WHAT WE DO</span>
 
 <h2 className="about-heading">
-              Nashik&apos;s Trusted Dermatologist for Skin, Hair & Beauty
+              Dermatologist for Skin, Hair & Aesthetic Care in Nashik
             </h2>
 
             <p className="about-desc">
-              Dr. Aditi Patil is a Consultant Dermatologist in Nashik with MBBS
-              & DDVL and a fellowship in Laser, Aesthetics & Dermatosurgery. She
-              provides evidence-based skin, hair, and anti-aging treatments
-              using US-FDA approved technologies at Derma Suite, the best skin
-              clinic in Nashik.
+              Dr. Aditi Patil is a dermatologist in Nashik with MBBS & DDVL and
+              a fellowship in Laser, Aesthetics & Dermatosurgery. She provides
+              evidence-based skin, hair, and anti-aging treatments using modern
+              technology at Derma Suite.
             </p>
 
             <button className="about-cta-btn">BOOK APPOINTMENT</button>

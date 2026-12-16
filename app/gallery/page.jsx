@@ -31,21 +31,6 @@ const TABS = [
     accentBg: "#F0FDFA",
   },
   {
-    key: "patient",
-    label: "Our Patients",
-    sublabel: "Before & after results",
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-    accent: "#F97316",
-    accentBg: "#FFF7ED",
-  },
-  {
     key: "event",
     label: "Events & Awards",
     sublabel: "Moments & milestones",
@@ -90,13 +75,6 @@ const gallery = {
 
 
   ],
-  patient: [
-    "/images/services/fractional-co2-laser.webp",
-    "/images/services/hair-botox.webp",
-    "/images/services/meso-hair.webp",
-    "/images/services/old-scar-treatment.webp",
-    "/images/services/smp.webp",
-  ],
   event: [
     "/images/gallery/event.webp",
     "/images/gallery/award.webp",
@@ -105,7 +83,10 @@ const gallery = {
 
 function GalleryInner() {
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get("tab") || "clinic";
+  const requestedTab = searchParams.get("tab");
+  const initialTab = TABS.some((tab) => tab.key === requestedTab)
+    ? requestedTab
+    : "clinic";
 
   const [activeTab, setActiveTab] = useState(initialTab);
   const [dropOpen, setDropOpen] = useState(false);
@@ -114,11 +95,11 @@ function GalleryInner() {
   const dropRef = useRef(null);
 
   const activeImages = gallery[activeTab] || [];
-  const activeTabData = TABS.find((t) => t.key === activeTab);
+  const activeTabData = TABS.find((t) => t.key === activeTab) || TABS[0];
 
   useEffect(() => {
     const tab = searchParams.get("tab");
-    if (tab && gallery[tab]) setActiveTab(tab);
+    if (tab && TABS.some((item) => item.key === tab)) setActiveTab(tab);
   }, [searchParams]);
 
   useEffect(() => {
@@ -158,7 +139,7 @@ function GalleryInner() {
             <span className="hero-eyebrow">Visual Journey</span>
             <h1 >Derma Suite Gallery</h1>
             <p className="hero-sub">
-              Explore our state-of-the-art clinic, expert procedures, and remarkable patient transformations.
+              View our clinic facilities, treatment rooms and procedures.
             </p>
           </div>
         </Container>

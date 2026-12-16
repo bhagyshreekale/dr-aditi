@@ -13,14 +13,14 @@ export default function LaserTreatment() {
       img: "/images/laser-hair.jpg",
       desc: "Long-term hair reduction using advanced diode laser technology for smooth, hair-free skin.",
       highlights: [
-        "Permanent hair reduction",
-        "Safe for all skin types",
-        "No ingrown hair",
+        "Long-term hair reduction",
+        "Suitable for most skin types after assessment",
+        "Reduces ingrown hair",
         "Quick sessions",
       ],
       points: [
         "Suitable for face & body",
-        "Targets hair follicles safely",
+        "Targets hair follicles precisely",
         "Minimal discomfort",
         "Visible reduction in 4–6 sessions",
       ],
@@ -38,7 +38,7 @@ export default function LaserTreatment() {
       points: [
         "Breaks down excess pigment",
         "Boosts skin brightness",
-        "Safe & precise technology",
+        "Precise, controlled technology",
         "Gradual natural results",
       ],
     },
@@ -64,10 +64,10 @@ export default function LaserTreatment() {
       img: "/images/laser-rejuvenation.jpg",
       desc: "Laser toning treatment to enhance glow, tighten skin and reduce early aging signs.",
       highlights: [
-        "Instant glow",
+        "Improved skin glow",
         "Skin tightening",
         "Fine line reduction",
-        "No downtime",
+        "Minimal downtime",
       ],
       points: [
         "Boosts collagen production",
@@ -85,10 +85,9 @@ export default function LaserTreatment() {
         <Container>
           <h1 className="hero-title">Laser Treatment in Nashik</h1>
           <p className="hero-text">
-            Advanced medical laser treatments at Derma Suite, Nashik for
-            permanent hair reduction, pigmentation removal, acne scars and skin
-            rejuvenation by Dr. Aditi Patil, the best laser skin specialist in
-            Nashik.
+            Medical laser treatments at Derma Suite, Nashik for long-term hair
+            reduction, pigmentation, acne scars and skin rejuvenation by Dr.
+            Aditi Patil.
           </p>
         </Container>
       </section>
@@ -149,7 +148,7 @@ export default function LaserTreatment() {
           </h2>
           <Row className="g-4 text-center">
             {[
-              "Safe & FDA-approved technology",
+              "Medical-grade laser technology",
               "Minimal discomfort",
               "No surgical procedure",
               "Quick recovery time",

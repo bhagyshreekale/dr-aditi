@@ -1,20 +1,20 @@
 import { buildOpenGraph } from "../seo-config";
 
 export const metadata = {
-  title: "Contact | Best Dermatology Clinic Nashik",
+  title: "Contact Us",
   description:
-    "Contact Derma Suite, best skin clinic in Nashik at Old Gangapur Naka. Dr. Aditi Patil dermatologist — call +91 8799505624, email draditipatil@outlook.com, or visit our Nashik clinic today.",
+    "Contact Derma Suite dermatology clinic at Old Gangapur Naka, Nashik. Call +91 8799505624, email draditipatil@outlook.com, or visit the clinic for a consultation.",
   keywords: [
     "contact dermatologist Nashik",
-    "best skin clinic near me Nashik",
+    "skin clinic near me Nashik",
     "Derma Suite clinic address",
     "dermatologist Old Gangapur Naka",
   ],
   alternates: { canonical: "/contact" },
   openGraph: buildOpenGraph({
-    title: "Contact | Best Dermatology Clinic Nashik",
+    title: "Contact Us",
     description:
-      "Contact Derma Suite, best skin clinic in Nashik at Old Gangapur Naka. Call +91 8799505624.",
+      "Contact Derma Suite dermatology clinic at Old Gangapur Naka, Nashik. Call +91 8799505624.",
     path: "/contact",
   }),
 };
@@ -28,7 +28,7 @@ const faqJsonLd = {
       name: "What skin conditions does Dr. Aditi Patil treat in Nashik?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Dr. Aditi Patil, the best dermatologist in Nashik, treats acne, eczema, psoriasis, rosacea, fungal infections, pigmentation disorders, hair loss (alopecia), urticaria, and skin allergies at Derma Suite clinic.",
+        text: "Dr. Aditi Patil treats acne, eczema, psoriasis, rosacea, fungal infections, pigmentation disorders, hair loss (alopecia), urticaria, and skin allergies at Derma Suite clinic in Nashik.",
       },
     },
     {
@@ -61,7 +61,12 @@ const faqJsonLd = {
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <div style={{ display: "none" }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      </div>
       {children}
     </>
   );

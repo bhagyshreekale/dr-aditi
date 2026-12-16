@@ -2,6 +2,12 @@ export const SITE = {
   name: "Derma Suite Advanced Dermatology & Cosmetology Clinic",
   shortName: "Derma Suite",
   doctorName: "Dr. Aditi Patil",
+  doctorQualifications: "MBBS, DDVL",
+  registrationAuthority: "Maharashtra Medical Council",
+  registrationStatus: "Registered Medical Practitioner",
+  // Set NEXT_PUBLIC_DOCTOR_REG_NO at build time (or paste the number here).
+  // NMC guidelines require the doctor's registration number on electronic media.
+  registrationNumber: process.env.NEXT_PUBLIC_DOCTOR_REG_NO ?? "",
   url: "https://dermasuite.in",
   domain: "dermasuite.in",
   logo: "https://dermasuite.in/logo.png",
@@ -20,16 +26,13 @@ export const SITE = {
 
 export const LOCAL_KEYWORDS = [
   "dermatologist in Nashik",
-  "best dermatologist in Nashik",
   "skin specialist in Nashik",
   "skin doctor in Nashik",
   "skin clinic in Nashik",
   "dermatology clinic Nashik",
-  "best skin clinic in Nashik",
   "cosmetic dermatologist Nashik",
   "skin specialist near Old Gangapur Naka",
   "dermatologist near me",
-  "best dermatologist near me",
   "hair transplant in Nashik",
   "laser hair removal Nashik",
   "acne treatment in Nashik",
@@ -42,13 +45,12 @@ export const LOCAL_KEYWORDS = [
   "pigmentation treatment Nashik",
   "scar removal treatment Nashik",
   "PRP treatment Nashik",
-  "best skin specialist in Nashik",
   "women dermatologist in Nashik",
 ];
 
 export const BASE_KEYWORDS = [
   "dermatology clinic Nashik",
-  "best dermatologist in Nashik",
+  "dermatologist in Nashik",
   "skin specialist Nashik",
   "skin doctor near me",
   "skin care treatment Nashik",
@@ -74,10 +76,13 @@ export function buildOpenGraph({
   type?: string;
   images?: string[];
 }) {
+  const normalizedPath =
+    path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
+
   return {
     title,
     description,
-    url: `${SITE.url}${path}`,
+    url: `${SITE.url}${normalizedPath}`,
     siteName: SITE.name,
     locale: "en_IN",
     type,

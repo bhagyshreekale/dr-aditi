@@ -31,11 +31,9 @@ function StarRating({ value, onChange }) {
 export default function FeedbackForm() {
   const [overall, setOverall] = useState(0);
   const [ratings, setRatings] = useState({ "Wait time": 0, "Doctor's explanation": 0, "Treatment outcome": 0, "Staff behaviour": 0, "Clinic cleanliness": 0 });
-  const [recommend, setRecommend] = useState("");
   const [visitType, setVisitType] = useState("");
   const [wellDone, setWellDone] = useState("");
   const [improve, setImprove] = useState("");
-  const [consent, setConsent] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   if (submitted) {
@@ -62,8 +60,8 @@ export default function FeedbackForm() {
         <Row className="justify-content-center">
           <Col xs={12} md={8} className="text-center">
             <span className={styles.badge}>Patient Feedback</span>
-            <h2 className={styles.heading}>How Was Your <em>Experience?</em></h2>
-            <p className={styles.subtext}>Your honest feedback helps Dr. Patil's team deliver better care for every patient.</p>
+            <h2 className={styles.heading}>Share Your <em>Feedback</em></h2>
+            <p className={styles.subtext}>Your feedback helps Dr. Patil's team improve care. It is used internally and is not published.</p>
           </Col>
         </Row>
 
@@ -106,19 +104,6 @@ export default function FeedbackForm() {
                 </div>
               </div>
 
-              {/* Recommend */}
-              <div className={styles.fieldGroup}>
-                <label className={styles.fieldLabel}>Would you recommend Dr. Aditi Patil?</label>
-                <div className={styles.pillGroup}>
-                  {["Definitely", "Probably", "Not sure", "No"].map((opt) => (
-                    <button key={opt} type="button" onClick={() => setRecommend(opt)}
-                      className={`${styles.pillBtn} ${recommend === opt ? styles.pillActive : ""}`}>
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               {/* Textareas */}
               <Row className="g-3">
                 <Col xs={12} md={6}>
@@ -138,19 +123,6 @@ export default function FeedbackForm() {
                   </div>
                 </Col>
               </Row>
-
-              {/* Consent */}
-              <div className={styles.fieldGroup}>
-                <label className={styles.fieldLabel}>May we share your feedback as a testimonial?</label>
-                <div className={styles.pillGroup}>
-                  {["Yes, with my name", "Yes, anonymously", "No, keep it private"].map((opt) => (
-                    <button key={opt} type="button" onClick={() => setConsent(opt)}
-                      className={`${styles.pillBtn} ${consent === opt ? styles.pillActive : ""}`}>
-                      {opt}
-                    </button>
-                  ))}
-                </div>
-              </div>
 
               <button type="submit" className={styles.submitBtn}>Submit Feedback →</button>
             </form>

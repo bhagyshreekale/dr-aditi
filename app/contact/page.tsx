@@ -10,11 +10,11 @@ export default function Contact() {
       {/* HERO */}
       <section className="contact-hero text-center">
         <Container>
-          <h1 className="hero-title">Contact Best Skin Clinic Nashik</h1>
+          <h1 className="hero-title">Contact Derma Suite Skin Clinic Nashik</h1>
           <p className="hero-text">
-            Book consultations with Dr. Aditi Patil, the top dermatologist in
-            Nashik, or visit our clinic at Old Gangapur Naka for advanced
-            dermatology & aesthetic treatments.
+            Book a consultation with Dr. Aditi Patil, dermatologist in Nashik,
+            or visit our clinic at Old Gangapur Naka for dermatology and
+            aesthetic treatments.
           </p>
         </Container>
       </section>
@@ -75,7 +75,7 @@ export default function Contact() {
                   draditipatil@outlook.com
                     </Link>
                   </p>
-                  <small>We reply within 24 hours</small>
+                  <small>We aim to reply within 24 hours</small>
                 </Card.Body>
               </Card>
             </Col>
@@ -255,10 +255,10 @@ export default function Contact() {
   </h2>
 
   <p className="cta-text">
-    Connect with our dermatology experts from the comfort of your home. 
-    Book an online appointment or schedule a video consultation to discuss 
-    your skin, hair, or aesthetic concerns. Get professional advice, 
-    personalized treatment guidance, and expert care without visiting the clinic.
+    Connect with our team from the comfort of your home. Book an online
+    appointment or schedule a video consultation to discuss your skin, hair,
+    or aesthetic concerns and receive professional guidance without visiting
+    the clinic.
   </p>
 </Col>
 

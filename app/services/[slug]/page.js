@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 // Import React Bootstrap components
 import { Container, Row, Col, Badge } from 'react-bootstrap';
-import { buildOpenGraph } from "../../seo-config";
+import { SITE, buildOpenGraph } from "../../seo-config";
 
 function createSlug(text) {
   return text.toLowerCase().trim().replace(/\s+/g, "-").replace(/[()]/g, "");
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   if (!service) return {};
 
   const title = `${service.title} in Nashik`;
-  const description = `${service.title} treatment in Nashik by Dr. Aditi Patil. ${service.description} Book appointment at Derma Suite, best dermatology clinic in Nashik.`;
+  const description = `${service.title} treatment in Nashik by Dr. Aditi Patil. ${service.description} Book an appointment at Derma Suite, Nashik.`;
 
   return {
     title,
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
       `${service.title} in Nashik`,
       `${service.title} treatment Nashik`,
       `${service.title} cost Nashik`,
-      `best dermatologist Nashik`,
+      `dermatologist Nashik`,
     ],
     alternates: { canonical: `/services/${slug}` },
     openGraph: buildOpenGraph({
@@ -49,7 +49,40 @@ export default async function ServiceDetail({ params }) {
 
   if (!service) notFound();
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${service.title} in Nashik`,
+    description: service.description,
+    areaServed: {
+      "@type": "City",
+      name: SITE.city,
+    },
+    provider: {
+      "@type": "MedicalClinic",
+      name: SITE.name,
+      url: SITE.url,
+      telephone: SITE.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside Adgonkar Gold",
+        addressLocality: SITE.city,
+        addressRegion: SITE.state,
+        postalCode: SITE.pincode,
+        addressCountry: "IN",
+      },
+    },
+  };
+
   return (
+    <>
+    <div style={{ display: "none" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+    </div>
     <Container className="py-5">
       {/* Navigation */}
       <Row className="mb-4">
@@ -139,5 +172,6 @@ export default async function ServiceDetail({ params }) {
         </Col>
       </Row>
     </Container>
+    </>
   );
 }

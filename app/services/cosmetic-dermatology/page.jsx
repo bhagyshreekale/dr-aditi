@@ -14,8 +14,8 @@ export default function CosmeticDermatology() {
       desc: "Non-surgical injectable treatments that relax dynamic wrinkles and restore facial volume for a smoother, youthful look.",
       highlights: [
         "15–30 min procedure",
-        "No downtime",
-        "Results in 3–5 days",
+        "Minimal downtime",
+        "Effects typically appear in 3–5 days",
         "Lasts 4–6 months",
       ],
       points: [
@@ -33,7 +33,7 @@ export default function CosmeticDermatology() {
         "Brighter skin tone",
         "Controls acne",
         "Minimal downtime",
-        "Safe for most skin types",
+        "Suitable for most skin types after assessment",
       ],
       points: [
         "Improves tanning & melasma",
@@ -49,7 +49,7 @@ export default function CosmeticDermatology() {
       highlights: [
         "Deep hydration",
         "Collagen boost",
-        "Instant glow",
+        "Fresh glow",
         "Reduces dullness",
       ],
       points: [
@@ -67,7 +67,7 @@ export default function CosmeticDermatology() {
         "Skin tightening",
         "Wrinkle reduction",
         "Prevents aging signs",
-        "Long-term results",
+        "Gradual improvement",
       ],
       points: [
         "Stimulates natural collagen",
@@ -85,9 +85,8 @@ export default function CosmeticDermatology() {
         <Container>
           <h1 className="hero-title">Cosmetic Dermatology in Nashik</h1>
           <p className="hero-text">
-            Advanced aesthetic dermatology treatments at Derma Suite, the best
-            cosmetic skin clinic in Nashik — Botox, fillers, chemical peels and
-            anti-aging by Dr. Aditi Patil, top cosmetic dermatologist.
+            Aesthetic dermatology treatments at Derma Suite, Nashik — Botox,
+            fillers, chemical peels and anti-aging care by Dr. Aditi Patil.
           </p>
         </Container>
       </section>
@@ -131,8 +130,9 @@ export default function CosmeticDermatology() {
                 </ul>
 
                 <p className="result-text">
-                  <strong>Results:</strong> Visible improvement with progressive
-                  collagen stimulation and natural-looking enhancement.
+                  <strong>Results:</strong> Gradual improvement with collagen
+                  stimulation and natural-looking enhancement. Individual
+                  results vary.
                 </p>
               </Col>
             </Row>

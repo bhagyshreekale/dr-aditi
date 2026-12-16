@@ -23,9 +23,9 @@ const inter = Inter({
 });
 
 const homeTitle =
-  "Best Dermatologist in Nashik | Dr. Aditi Patil | Derma Suite Clinic";
+  "Dermatologist in Nashik | Dr. Aditi Patil | Derma Suite Clinic";
 const homeDescription =
-  "Derma Suite is the best skin clinic in Nashik led by Dr. Aditi Patil. Expert dermatologist & skin specialist in Nashik offering acne, hair, laser & cosmetic treatments. Book appointment: +91 8799505624";
+  "Derma Suite is a dermatology and cosmetology clinic in Nashik led by Dr. Aditi Patil (MBBS, DDVL). Treatments include acne, hair loss, laser, and cosmetic dermatology. Book an appointment: +91 8799505624";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
@@ -69,18 +69,20 @@ export const metadata = {
 const clinicJsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
+  "@id": `${SITE.url}/#clinic`,
   name: SITE.name,
   alternateName: SITE.shortName,
   url: SITE.url,
   logo: SITE.logo,
   image: `${SITE.url}/images/gallery/gallery6.webp`,
   description:
-    "Best dermatology and cosmetology clinic in Nashik. Dr. Aditi Patil offers skin, hair and aesthetic treatments including laser, botox, fillers, hair transplant and acne scar treatment.",
+    "Dermatology and cosmetology clinic in Nashik offering medical dermatology, surgical dermatology, laser and aesthetic treatments by Dr. Aditi Patil.",
   telephone: SITE.phone,
   email: SITE.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside Adgonkar Gold",
+    streetAddress:
+      "Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside Adgonkar Gold",
     addressLocality: SITE.city,
     addressRegion: SITE.state,
     postalCode: SITE.pincode,
@@ -91,35 +93,69 @@ const clinicJsonLd = {
     latitude: SITE.geo.latitude,
     longitude: SITE.geo.longitude,
   },
-  openingHours: "Mo-Sa 10:00-19:00",
+  areaServed: {
+    "@type": "City",
+    name: SITE.city,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
   priceRange: "₹₹",
   medicalSpecialty: "Dermatology",
+  founder: {
+    "@id": `${SITE.url}/#physician`,
+  },
+  employee: {
+    "@id": `${SITE.url}/#physician`,
+  },
   hasMap: `https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}`,
-  sameAs: ["https://www.instagram.com/dr_aditipatil/"],
+  availableService: [
+    { "@type": "MedicalProcedure", name: "Medical Dermatology" },
+    { "@type": "MedicalProcedure", name: "Cosmetic Dermatology" },
+    { "@type": "MedicalProcedure", name: "Laser Treatment" },
+    { "@type": "MedicalProcedure", name: "Dermatosurgery" },
+  ],
+  sameAs: [
+    "https://www.instagram.com/dr_aditipatil/",
+    "https://www.facebook.com/61555933678022",
+    "https://youtube.com/@draditipatil",
+  ],
 };
 
 const physicianJsonLd = {
   "@context": "https://schema.org",
   "@type": "Physician",
+  "@id": `${SITE.url}/#physician`,
   name: SITE.doctorName,
-  url: SITE.url,
+  url: `${SITE.url}/about/`,
   image: `${SITE.url}/images/gallery/gallery6.webp`,
   description:
-    "Best dermatologist in Nashik. Dr. Aditi Patil is a skin specialist, hair transplant expert and cosmetic dermatologist at Derma Suite, Nashik.",
+    "Dr. Aditi Patil is a registered medical practitioner (MBBS, DDVL) practising dermatology at Derma Suite, Nashik.",
   telephone: SITE.phone,
   medicalSpecialty: "Dermatology",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside Adgonkar Gold",
+    streetAddress:
+      "Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside Adgonkar Gold",
     addressLocality: SITE.city,
     addressRegion: SITE.state,
     postalCode: SITE.pincode,
     addressCountry: "IN",
   },
   worksFor: {
-    "@type": "MedicalClinic",
-    name: SITE.name,
-    url: SITE.url,
+    "@id": `${SITE.url}/#clinic`,
   },
 };
 
@@ -129,7 +165,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -137,16 +173,16 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(physicianJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(physicianJsonLd),
+          }}
         />
       </head>
       <body className={`${playfair.variable} ${inter.variable}`}>
         <ThemeProvider>
           <Navbar />
 
-          <div style={{ marginTop: "90px" }}>
-            {children}
-          </div>
+          <div style={{ marginTop: "90px" }}>{children}</div>
 
           <Footer />
           <FloatingSocial />
