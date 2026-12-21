@@ -1,6 +1,7 @@
 import { Container, Row, Col } from "react-bootstrap";
+import Link from "next/link";
 import { CheckCircleFill } from "react-bootstrap-icons";
-import FuturePlans from '@/components/FuturePlans'
+import FuturePlans from "@/components/FuturePlans";
 import { SITE, buildOpenGraph } from "../seo-config";
 
 export const metadata = {
@@ -26,12 +27,11 @@ export const metadata = {
 
 export default function About() {
   return (
-    <section className="about-page py-5" style={{ minHeight: "100vh" }}>
+    <main className="about-page">
       {/* ABOUT PREVIEW */}
-      <section className="about-section py-5" style={{ minHeight: "600px" }}>
+      <section className="about-section py-5">
         <Container>
           <Row className="align-items-center g-5">
-            {/* LEFT CONTENT */}
             <Col lg={6}>
               <span className="about-subtitle">ABOUT US</span>
 
@@ -50,32 +50,29 @@ export default function About() {
               <p className="about-text">
                 Dr. Aditi Patil completed her{" "}
                 <strong>
-                  MBBS from Bharati Vidyapeeth Medical College & Hospital,
+                  MBBS from Bharati Vidyapeeth Medical College &amp; Hospital,
                   Sangli
                 </strong>{" "}
-                and her
+                and her{" "}
                 <strong>
-                  {" "}
-                  Diploma in Dermatology & Venereology from Asia Institute of
-                  Hair Transplant, Pune
+                  Diploma in Dermatology &amp; Venereology from Asia Institute
+                  of Hair Transplant, Pune
                 </strong>
-                . She also holds a
+                . She also holds a{" "}
                 <strong>
-                  {" "}
-                  Fellowship in Lasers, Aesthetic Dermatology & Dermatosurgery
+                  Fellowship in Lasers, Aesthetic Dermatology &amp; Dermatosurgery
                 </strong>{" "}
-                from Shivani Skin Care & Cosmetic Clinic, Surat.
+                from Shivani Skin Care &amp; Cosmetic Clinic, Surat.
               </p>
 
               <p className="about-text">
-                She is a registered member of the
+                She is a registered member of the{" "}
                 <strong>
-                  {" "}
-                  Indian Association of Dermatology, Venereology & Leprosy
+                  Indian Association of Dermatology, Venereology &amp; Leprosy
                   (IADVL)
                 </strong>{" "}
-                and a lifetime member of the
-                <strong> Nashik Dermatology Association</strong>. She has also
+                and a lifetime member of the{" "}
+                <strong>Nashik Dermatology Association</strong>. She has also
                 completed the{" "}
                 <strong>HIV-ART Induction Course approved by NACO</strong>.
               </p>
@@ -90,16 +87,14 @@ export default function About() {
               </p>
             </Col>
 
-            {/* RIGHT IMAGE */}
             <Col lg={6}>
               <div className="about-img-bg">
-                <div className="about-img-wrapper" style={{ minHeight: "400px" }}>
+                <div className="about-img-wrapper">
                   <img
-                    src="/images/gallery/gallery6.webp"
-                    alt="Dr Aditi Patil"
-                    width="600"
-                    height="700"
-                    style={{ width: "100%", height: "auto", display: "block" }}
+                    src="/images/gallery/dr-aditi-about.jpg"
+                    alt="Dr. Aditi Patil, dermatologist in Nashik"
+                    width="1024"
+                    height="976"
                     loading="eager"
                   />
                 </div>
@@ -110,9 +105,9 @@ export default function About() {
       </section>
 
       {/* OUR JOURNEY SECTION */}
-      <section className="journey-section py-5">
+      <section className="journey-section">
         <Container>
-          <Row className="text-center mb-5">
+          <Row className="text-center mb-4">
             <Col>
               <span className="journey-subtitle">OUR JOURNEY</span>
               <h2 className="journey-title">
@@ -120,27 +115,27 @@ export default function About() {
               </h2>
               <p className="journey-desc">
                 Our clinic blends science, aesthetics, and personalised care to
-                deliver natural and long-lasting skin & hair results.
+                deliver natural and long-lasting skin &amp; hair results.
               </p>
             </Col>
           </Row>
 
           <div className="timeline">
             <div className="timeline-item">
-              <div className="timeline-dot"></div>
+              <div className="timeline-dot" aria-hidden="true" />
               <div className="timeline-content">
-                <h5>Medical Foundation</h5>
+                <h3>Medical Foundation</h3>
                 <p>
-                  Strong academic background with MBBS & DDVL and advanced
+                  Strong academic background with MBBS &amp; DDVL and advanced
                   training in laser and dermatosurgery.
                 </p>
               </div>
             </div>
 
             <div className="timeline-item">
-              <div className="timeline-dot"></div>
+              <div className="timeline-dot" aria-hidden="true" />
               <div className="timeline-content">
-                <h5>Modern Technology</h5>
+                <h3>Modern Technology</h3>
                 <p>
                   Use of modern dermatology equipment and evidence-based
                   treatment protocols.
@@ -149,9 +144,9 @@ export default function About() {
             </div>
 
             <div className="timeline-item">
-              <div className="timeline-dot"></div>
+              <div className="timeline-dot" aria-hidden="true" />
               <div className="timeline-content">
-                <h5>Personalised Care</h5>
+                <h3>Personalised Care</h3>
                 <p>
                   Every treatment plan is customised according to individual
                   skin type and concern.
@@ -160,9 +155,9 @@ export default function About() {
             </div>
 
             <div className="timeline-item">
-              <div className="timeline-dot"></div>
+              <div className="timeline-dot" aria-hidden="true" />
               <div className="timeline-content">
-                <h5>Natural-Looking Outcomes</h5>
+                <h3>Natural-Looking Outcomes</h3>
                 <p>
                   Focused on enhancing your natural appearance while
                   maintaining skin health and safety.
@@ -172,70 +167,72 @@ export default function About() {
           </div>
         </Container>
       </section>
-      <Container>
-        <Row className="align-items-center g-5">
-          {/* LEFT IMAGE + FLOATING BOX */}
-          <Col lg={6}>
-            <div className="about-image-wrapper" style={{ minHeight: "400px" }}>
-              <img
-                src="/images/services/about.webp"
-                alt="Skin Treatment"
-                className="about-main-img"
-                width="600"
-                height="700"
-                style={{ width: "100%", height: "auto", display: "block" }}
-                loading="eager"
-              />
 
-              {/* FLOATING FEATURE BOX */}
-              <div className="about-feature-box">
-                <div className="feature-item">
-                  <CheckCircleFill className="feature-icon" />
-                  <div>
-                    <h6>Acne & Scar Treatment</h6>
-                    <p>Advanced dermatological care with lasers & peels.</p>
+      <section className="py-5 my-3">
+        <Container>
+          <Row className="align-items-center g-5">
+            <Col lg={6}>
+              <div className="about-image-wrapper">
+                <img
+                  src="/images/services/about.webp"
+                  alt="Dermatology skin treatment at Derma Suite Clinic"
+                  className="about-main-img"
+                  width="600"
+                  height="700"
+                  loading="eager"
+                />
+
+                <div className="about-feature-box">
+                  <div className="feature-item">
+                    <CheckCircleFill className="feature-icon" aria-hidden="true" />
+                    <div>
+                      <h3>Acne &amp; Scar Treatment</h3>
+                      <p>Advanced dermatological care with lasers &amp; peels.</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="feature-item">
-                  <CheckCircleFill className="feature-icon" />
-                  <div>
-                    <h6>Hair Loss Solutions</h6>
-                    <p>PRP therapy and medical scalp treatments.</p>
+                  <div className="feature-item">
+                    <CheckCircleFill className="feature-icon" aria-hidden="true" />
+                    <div>
+                      <h3>Hair Loss Solutions</h3>
+                      <p>PRP therapy and medical scalp treatments.</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="feature-item">
-                  <CheckCircleFill className="feature-icon" />
-                  <div>
-                    <h6>Anti-Aging Procedures</h6>
-                    <p>Botox, fillers & skin rejuvenation.</p>
+                  <div className="feature-item">
+                    <CheckCircleFill className="feature-icon" aria-hidden="true" />
+                    <div>
+                      <h3>Anti-Aging Procedures</h3>
+                      <p>Botox, fillers &amp; skin rejuvenation.</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </Col>
+            </Col>
 
-          {/* RIGHT CONTENT */}
-          <Col lg={6}>
-            <span className="about-label">WHAT WE DO</span>
+            <Col lg={6}>
+              <span className="about-label">WHAT WE DO</span>
 
-<h2 className="about-heading">
-              Dermatologist for Skin, Hair & Aesthetic Care in Nashik
-            </h2>
+              <h2 className="about-heading">
+                Dermatologist for Skin, Hair &amp; Aesthetic Care in Nashik
+              </h2>
 
-            <p className="about-desc">
-              Dr. Aditi Patil is a dermatologist in Nashik with MBBS & DDVL and
-              a fellowship in Laser, Aesthetics & Dermatosurgery. She provides
-              evidence-based skin, hair, and anti-aging treatments using modern
-              technology at Derma Suite.
-            </p>
+              <p className="about-desc">
+                Dr. Aditi Patil is a dermatologist in Nashik with MBBS &amp;
+                DDVL and a fellowship in Laser, Aesthetics &amp; Dermatosurgery.
+                She provides evidence-based skin, hair, and anti-aging
+                treatments using modern technology at Derma Suite.
+              </p>
 
-            <button className="about-cta-btn">BOOK APPOINTMENT</button>
-          </Col>
-        </Row>
-      </Container>
-      <FuturePlans/>
-    </section>
+              <Link href="/appointment" className="about-cta-btn">
+                BOOK APPOINTMENT
+              </Link>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
+      <FuturePlans />
+    </main>
   );
 }

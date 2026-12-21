@@ -1,12 +1,10 @@
 "use client";
 
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Container, Row, Col, Card } from "react-bootstrap";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function SurgicalDermatology() {
-  const themeColor = "#6e6e6e";
-
   const procedures = [
     {
       title: "Mole & Wart Removal",
@@ -78,38 +76,38 @@ export default function SurgicalDermatology() {
 
   return (
     <main>
-      {/* HERO */}
-      <section className="service-hero text-center">
+      <section className="service-category-hero text-center">
         <Container>
-          <h1 className="hero-title">Dermatosurgery in Nashik</h1>
-          <p className="hero-text">
-            Minor skin surgery at Derma Suite, Nashik — mole & wart removal,
+          <span className="ds-eyebrow">Minor OT Procedures</span>
+          <h1 className="service-category-title">Dermatosurgery in Nashik</h1>
+          <p className="service-category-subtitle">
+            Minor skin surgery at Derma Suite, Nashik — mole &amp; wart removal,
             nail surgery, scar revision and vitiligo grafting by Dr. Aditi
             Patil.
           </p>
         </Container>
       </section>
 
-      {/* PROCEDURES GRID */}
       <section className="py-5">
         <Container>
           <Row className="g-4">
-            {procedures.map((item, index) => (
-              <Col md={6} lg={4} key={index}>
-                <Card className="border-0 shadow-sm h-100 procedure-card">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={400}
-                    height={250}
-                    className="img-fluid rounded-top-4"
-                  />
-                  <Card.Body>
-                    <h5 className="fw-bold">{item.title}</h5>
-                    <p className="text-muted">{item.desc}</p>
-                    <ul className="service-list">
-                      {item.points.map((p, i) => (
-                        <li key={i}>{p}</li>
+            {procedures.map((item) => (
+              <Col md={6} lg={4} key={item.title}>
+                <Card className="h-100 service-category-card">
+                  <div className="service-card-img-wrap">
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      width={480}
+                      height={300}
+                    />
+                  </div>
+                  <Card.Body className="p-4">
+                    <h2 className="h5 fw-bold mb-2">{item.title}</h2>
+                    <p style={{ color: "var(--ds-muted)" }}>{item.desc}</p>
+                    <ul className="service-category-list mb-0">
+                      {item.points.map((p) => (
+                        <li key={p}>{p}</li>
                       ))}
                     </ul>
                   </Card.Body>
@@ -120,12 +118,9 @@ export default function SurgicalDermatology() {
         </Container>
       </section>
 
-      {/* SAFETY SECTION */}
-      <section className="bg-light py-5">
+      <section className="py-5" style={{ background: "var(--ds-surface)" }}>
         <Container>
-          <h2 className="fw-bold text-center mb-4">
-            Safety & Surgical Care
-          </h2>
+          <h2 className="fw-bold text-center mb-4">Safety &amp; Surgical Care</h2>
           <Row className="g-4 text-center">
             {[
               "Sterile minor OT setup",
@@ -134,23 +129,18 @@ export default function SurgicalDermatology() {
               "Cosmetic suturing techniques",
               "Post-procedure dressing care",
               "Regular follow-up for healing",
-            ].map((item, i) => (
-              <Col md={4} key={i}>
-                <Card className="border-0 shadow-sm p-3 safety-card">
-                  {item}
-                </Card>
+            ].map((item) => (
+              <Col sm={6} md={4} key={item}>
+                <Card className="p-3 service-info-pill-card">{item}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* RECOVERY */}
       <section className="py-5">
         <Container>
-          <h2 className="fw-bold text-center mb-4">
-            Recovery & Aftercare
-          </h2>
+          <h2 className="fw-bold text-center mb-4">Recovery &amp; Aftercare</h2>
           <Row className="g-4 text-center">
             {[
               "Same-day discharge",
@@ -159,84 +149,27 @@ export default function SurgicalDermatology() {
               "Suture removal in 5–7 days",
               "Scar care for optimal cosmetic outcome",
               "Quick return to daily activities",
-            ].map((item, i) => (
-              <Col md={4} key={i}>
-                <Card className="border-0 shadow-sm p-3 recovery-card">
-                  {item}
-                </Card>
+            ].map((item) => (
+              <Col sm={6} md={4} key={item}>
+                <Card className="p-3 service-info-pill-card">{item}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="cta-section text-center">
+      <section className="service-category-cta text-center">
         <Container>
           <h2>Scar-Minimized Skin Procedures</h2>
           <p>
-            Consult our dermatologist for surgical removal of skin
-            growths and cosmetic skin corrections.
+            Consult our dermatologist for surgical removal of skin growths and
+            cosmetic skin corrections.
           </p>
-          <Link href="/appointment">
-            <Button className="cta-btn">Book Surgical Consultation</Button>
+          <Link href="/appointment" className="ds-btn-white">
+            Book Surgical Consultation
           </Link>
         </Container>
       </section>
-
-      {/* STYLES */}
-      <style jsx global>{`
-        .service-hero {
-          padding: 90px 0 70px;
-          background: linear-gradient(to right, #fff, ${themeColor}20);
-        }
-
-        .hero-title {
-          font-size: 2.7rem;
-          font-weight: 700;
-          color: ${themeColor};
-        }
-
-        .hero-text {
-          max-width: 650px;
-          margin: 15px auto 0;
-          color: #555;
-        }
-
-        .service-list {
-          padding-left: 18px;
-          color: #555;
-        }
-
-        .procedure-card,
-        .safety-card,
-        .recovery-card {
-          border-radius: 14px;
-          font-weight: 500;
-        }
-
-        .cta-section {
-          padding: 70px 0;
-          background: linear-gradient(to right, ${themeColor}, #f7b5d0);
-          color: white;
-        }
-
-        .cta-btn {
-          margin-top: 20px;
-          background: white;
-          color: ${themeColor};
-          border: none;
-          padding: 12px 28px;
-          border-radius: 8px;
-          font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-          .hero-title {
-            font-size: 2rem;
-          }
-        }
-      `}</style>
     </main>
   );
 }

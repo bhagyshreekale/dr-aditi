@@ -1,7 +1,8 @@
 "use client";
 
-import { Container, Button } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { useState } from "react";
+import styles from "@/app/WhyChooseUs.module.css";
 
 const features = [
   {
@@ -22,7 +23,7 @@ const features = [
   },
 ];
 
-export default function WhyChooseCollapse() {
+export default function WhyChooseUs() {
   const [active, setActive] = useState(0);
 
   const next = () =>
@@ -32,144 +33,65 @@ export default function WhyChooseCollapse() {
     setActive((prev) => (prev === 0 ? features.length - 1 : prev - 1));
 
   return (
-    <section className="collapse-section">
+    <section className={styles.collapseSection} aria-labelledby="why-choose-heading">
       <Container>
-        {/* HEADER */}
-          <span className="philosophy-label">WHY TO CHOOSE</span>
-        <div className="header">
-          
-          <h2>
+        <span className="ds-eyebrow">Why Choose Us</span>
+        <div className={styles.header}>
+          <h2 id="why-choose-heading">
             We’re good. <span>Here’s why.</span>
           </h2>
 
-          <div className="nav">
-            <Button className="bg-secondary" onClick={prev}>
+          <div className={styles.nav} role="group" aria-label="Slide controls">
+            <button
+              type="button"
+              className={styles.navBtn}
+              onClick={prev}
+              aria-label="Previous highlight"
+            >
               ‹
-            </Button>
-            <Button className="bg-secondary" onClick={next}>
+            </button>
+            <button
+              type="button"
+              className={styles.navBtn}
+              onClick={next}
+              aria-label="Next highlight"
+            >
               ›
-            </Button>
+            </button>
           </div>
         </div>
 
-        {/* SLIDER */}
-        <div className="slider">
+        <div className={styles.slider}>
           {[0, 1].map((offset) => {
             const index = (active + offset) % features.length;
-            const isActive = offset === 1;
+            const isActive = offset === 0;
 
             return (
-              <div key={index} className={`slide ${isActive ? "active" : ""}`}>
+              <article
+                key={features[index].title}
+                className={`${styles.slide} ${isActive ? styles.active : ""}`}
+              >
                 <h3>{features[index].title}</h3>
                 <p>{features[index].desc}</p>
-              </div>
+              </article>
             );
           })}
         </div>
+
+        <div className={styles.dots} role="tablist" aria-label="Choose highlight">
+          {features.map((f, i) => (
+            <button
+              key={f.title}
+              type="button"
+              role="tab"
+              aria-selected={active === i}
+              aria-label={`Show ${f.title}`}
+              className={`${styles.dot} ${active === i ? styles.dotActive : ""}`}
+              onClick={() => setActive(i)}
+            />
+          ))}
+        </div>
       </Container>
-
-      {/* STYLES */}
-  <style jsx>{`
-  .collapse-section {
-    padding: 90px 0;
-    background: #fff;
-    font-family: var(--font-inter);
-  }
-
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
-  }
-
-  .header h2 {
-    font-size: 3rem;
-    font-weight: 400;
-    font-family: var(--font-playfair);
-    letter-spacing: -0.5px;
-  }
-
-  .header span {
-    color: #9a9a9a;
-    font-weight: 500;
-    font-family: var(--font-playfair);
-  }
-
-  .nav {
-    display: flex;
-    gap: 12px;
-  }
-
-  .nav button {
-    background: #e2725b;
-    border: none;
-    width: 52px;
-    height: 52px;
-    font-size: 22px;
-    font-weight: 500;
-    font-family: var(--font-inter);
-  }
-
-  .slider {
-    display: flex;
-    gap: 20px;
-    overflow: hidden;
-  }
-
-  .slide {
-    flex: 0 0 35%;
-    padding: 40px;
-    border-radius: 18px;
-    background: #f5f5f5;
-    transition: all 0.5s ease;
-  }
-
-  .slide h3 {
-    font-size: 1.6rem;
-    font-weight: 500;
-    font-family: var(--font-playfair);
-    letter-spacing: -0.3px;
-    margin-bottom: 14px;
-  }
-
-  .slide p {
-    color: #666;
-    line-height: 1.7;
-    font-size: 15px;
-    font-weight: 400;
-    font-family: var(--font-inter);
-  }
-
-  .slide.active {
-    flex: 0 0 60%;
-    background: #e2725b;
-    color: #fff;
-  }
-
-  .slide.active h3 {
-    font-weight: 500;
-  }
-
-  .slide.active p {
-    color: #f3f3f3;
-  }
-
-  @media (max-width: 768px) {
-    .slider {
-      flex-direction: column;
-    }
-
-    .slide,
-    .slide.active {
-      flex: 1;
-    }
-
-    .header h2 {
-      font-size: 2.2rem;
-    }
-  }
-`}</style>
     </section>
   );
 }

@@ -2,23 +2,20 @@ import servicesData from "../../data/servicesData";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-// Import React Bootstrap components
-import { Container, Row, Col, Badge } from 'react-bootstrap';
-import { SITE, buildOpenGraph } from "../../seo-config";
-
-function createSlug(text) {
-  return text.toLowerCase().trim().replace(/\s+/g, "-").replace(/[()]/g, "");
-}
+import { Container, Row, Col } from "react-bootstrap";
+import { SITE, buildOpenGraph, createServiceSlug } from "../../seo-config";
 
 export async function generateStaticParams() {
   return servicesData.map((service) => ({
-    slug: createSlug(service.title),
+    slug: createServiceSlug(service.title),
   }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const service = servicesData.find((s) => createSlug(s.title) === slug);
+  const service = servicesData.find(
+    (s) => createServiceSlug(s.title) === slug
+  );
 
   if (!service) return {};
 
@@ -45,7 +42,9 @@ export async function generateMetadata({ params }) {
 
 export default async function ServiceDetail({ params }) {
   const { slug } = await params;
-  const service = servicesData.find((s) => createSlug(s.title) === slug);
+  const service = servicesData.find(
+    (s) => createServiceSlug(s.title) === slug
+  );
 
   if (!service) notFound();
 
@@ -76,102 +75,131 @@ export default async function ServiceDetail({ params }) {
   };
 
   return (
-    <>
-    <div style={{ display: "none" }}>
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-    </div>
-    <Container className="py-5">
-      {/* Navigation */}
-      <Row className="mb-4">
-        <Col>
-          <Link href="/services" className="text-decoration-none">
-            ← Back to All Services
-          </Link>
-        </Col>
-      </Row>
+      <Container className="py-5">
+        <Row className="mb-4">
+          <Col>
+            <Link href="/services" className="service-link">
+              ← Back to All Services
+            </Link>
+          </Col>
+        </Row>
 
-      {/* Title */}
-      <Row className="mb-4">
-        <Col>
-          <h1 className="display-4 fw-bold">{service.title} in Nashik</h1>
-        </Col>
-      </Row>
+        <Row className="mb-4">
+          <Col>
+            <span className="ds-eyebrow">Derma Suite Treatment</span>
+            <h1 className="service-category-title mb-0">
+              {service.title} in Nashik
+            </h1>
+          </Col>
+        </Row>
 
-      <Row className="gy-4">
-        {/* Left Column: Image and Quick Info */}
-        <Col lg={5} md={6} xs={12}>
-          <div className="position-relative mb-4">
-            <Image
-              src={service.image}
-              width={500}
-              height={400}
-              alt={`${service.title} treatment in Nashik by Dr. Aditi Patil`}
-              className="img-fluid rounded-4 shadow-sm"
-              style={{ objectFit: "cover", width: "100%", height: "auto" }}
-              priority
-            />
-          </div>
-          
-          <div className="p-4 bg-light rounded-4 border">
-            <h5 className="mb-3 fw-bold">Quick Information</h5>
-            <p className="mb-2"><strong>⏱ Duration:</strong> {service.duration}</p>
-            <p className="mb-2"><strong>📅 Sessions:</strong> {service.sessions}</p>
-            <div className="mt-3">
-               <strong>🎯 Ideal For:</strong>
-               <div className="d-flex flex-wrap gap-2 mt-2">
-                 {service.idealFor?.map((tag, index) => (
-                   <Badge key={index} bg="secondary" pill className="fw-normal">
-                     {tag}
-                   </Badge>
-                 ))}
-               </div>
+        <Row className="gy-4">
+          <Col lg={5} md={6} xs={12}>
+            <div className="mb-4 overflow-hidden rounded-4 border shadow-sm">
+              <Image
+                src={service.image}
+                width={500}
+                height={380}
+                alt={`${service.title} treatment in Nashik by Dr. Aditi Patil`}
+                className="img-fluid"
+                style={{ objectFit: "cover", width: "100%", height: "auto" }}
+                priority
+              />
             </div>
-          </div>
-        </Col>
 
-        {/* Right Column: Detailed Content */}
-        <Col lg={7} md={6} xs={12}>
-          <section className="mb-4">
-            <h3 className="h4 fw-bold">Description</h3>
-            <p className="text-muted leading-relaxed">{service.description}</p>
-          </section>
+            <div
+              className="p-4 rounded-4 border"
+              style={{
+                background: "var(--ds-surface)",
+                borderColor: "var(--ds-border)",
+              }}
+            >
+              <h2 className="h5 mb-3 fw-bold">Quick Information</h2>
+              <p className="mb-2">
+                <strong>Duration:</strong> {service.duration}
+              </p>
+              <p className="mb-3">
+                <strong>Sessions:</strong> {service.sessions}
+              </p>
+              {service.idealFor && service.idealFor.length > 0 && (
+                <div className="mb-4">
+                  <strong>Ideal For:</strong>
+                  <div className="d-flex flex-wrap mt-2">
+                    {service.idealFor.map((tag, index) => (
+                      <span key={index} className="service-highlight-badge">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-          <section className="mb-4">
-            <h3 className="h4 fw-bold">Key Benefits</h3>
-            <ul className="ps-3">
-              {service.benefits.map((b, i) => (
-                <li key={i} className="mb-1">{b}</li>
-              ))}
-            </ul>
-          </section>
+              <Link href="/appointment" className="ds-btn-primary w-100">
+                Book Consultation
+              </Link>
+            </div>
+          </Col>
 
-          {service.aftercare && (
+          <Col lg={7} md={6} xs={12}>
             <section className="mb-4">
-              <h3 className="h4 fw-bold">After Care</h3>
-              <ul className="ps-3 text-secondary">
-                {service.aftercare.map((a, i) => (
-                  <li key={i} className="mb-1">{a}</li>
-                ))}
-              </ul>
+              <h2 className="h4 fw-bold mb-2">Overview</h2>
+              <p style={{ color: "var(--ds-text)", lineHeight: 1.75 }}>
+                {service.description}
+              </p>
             </section>
-          )}
 
-          {service.disadvantages && (
-            <section className="p-3 bg-danger-subtle rounded-3 border-start border-danger border-4">
-              <h3 className="h5 fw-bold text-danger">What to Expect (Side Effects)</h3>
-              <ul className="mb-0 text-danger-emphasis">
-                {service.disadvantages.map((d, i) => (
-                  <li key={i}>{d}</li>
+            <section className="mb-4">
+              <h2 className="h4 fw-bold mb-2">Key Benefits</h2>
+              <ul className="service-category-list">
+                {service.benefits.map((b, i) => (
+                  <li key={i} className="mb-1">
+                    {b}
+                  </li>
                 ))}
               </ul>
             </section>
-          )}
-        </Col>
-      </Row>
-    </Container>
-    </>
+
+            {service.aftercare && (
+              <section className="mb-4">
+                <h2 className="h4 fw-bold mb-2">After Care</h2>
+                <ul className="service-category-list">
+                  {service.aftercare.map((a, i) => (
+                    <li key={i} className="mb-1">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {service.disadvantages && (
+              <section
+                className="p-4 rounded-4 border-start border-4"
+                style={{
+                  background: "#fef2f2",
+                  borderColor: "#b91c1c",
+                }}
+              >
+                <h2 className="h5 fw-bold mb-2" style={{ color: "#991b1b" }}>
+                  What to Expect (Side Effects)
+                </h2>
+                <ul className="mb-0 ps-3" style={{ color: "#7f1d1d" }}>
+                  {service.disadvantages.map((d, i) => (
+                    <li key={i} className="mb-1">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </Col>
+        </Row>
+      </Container>
+    </main>
   );
 }

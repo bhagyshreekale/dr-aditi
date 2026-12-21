@@ -2,9 +2,10 @@
 
 import { Container, Row, Col } from "react-bootstrap";
 import { useEffect, useRef, useState } from "react";
+import styles from "@/app/TrustStats.module.css";
 
-function CountUp({ end, suffix = "", duration = 1600 }) {
-  const [count, setCount] = useState(0);
+function CountUp({ end, suffix = "", duration = 1400 }) {
+  const [count, setCount] = useState(end);
   const ref = useRef(null);
   const started = useRef(false);
 
@@ -12,26 +13,27 @@ function CountUp({ end, suffix = "", duration = 1600 }) {
     const node = ref.current;
     if (!node) return;
 
-    let frame;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setCount(end);
+      return;
+    }
 
+    let frame;
     const run = () => {
       if (started.current) return;
       started.current = true;
-
       const startTime = performance.now();
       const tick = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const eased = 1 - Math.pow(1 - progress, 3);
         setCount(Math.round(eased * end));
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     };
-
-    if (typeof IntersectionObserver === "undefined") {
-      run();
-      return;
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -40,7 +42,7 @@ function CountUp({ end, suffix = "", duration = 1600 }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     );
 
     observer.observe(node);
@@ -61,99 +63,44 @@ function CountUp({ end, suffix = "", duration = 1600 }) {
 
 export default function TrustStats() {
   return (
-    <section className="trust-section">
+    <section className={styles.trustSection} aria-labelledby="trust-stats-heading">
       <Container>
-        <p className="trust-subtitle">OUR CLINIC IN NUMBERS</p>
+        <div className={styles.headingWrap}>
+          <span className="ds-eyebrow">Our Clinic in Numbers</span>
+          <h2 id="trust-stats-heading" className={styles.heading}>
+            Trusted Dermatology Care in Nashik
+          </h2>
+        </div>
 
         <Row className="g-4 text-center">
           <Col md={4}>
-            <div className="stat-card">
-              <h2 className="gradient-text">
+            <div className={styles.statCard}>
+              <p className={styles.value}>
                 <CountUp end={44} suffix="%" />
-              </h2>
-              <p>Improved Skin Outcomes</p>
+              </p>
+              <p className={styles.label}>Improved Skin Outcomes</p>
             </div>
           </Col>
 
           <Col md={4}>
-            <div className="stat-card highlight">
-              <h2 className="gradient-text">
+            <div className={`${styles.statCard} ${styles.highlight}`}>
+              <p className={styles.value}>
                 <CountUp end={15269} suffix="+" />
-              </h2>
-              <p>Happy Patients</p>
+              </p>
+              <p className={styles.label}>Happy Patients</p>
             </div>
           </Col>
 
           <Col md={4}>
-            <div className="stat-card">
-              <h2 className="gradient-text">
+            <div className={styles.statCard}>
+              <p className={styles.value}>
                 <CountUp end={19} suffix="+" />
-              </h2>
-              <p>Advanced Treatments</p>
+              </p>
+              <p className={styles.label}>Advanced Treatments</p>
             </div>
           </Col>
         </Row>
       </Container>
-
-      <style jsx>{`
-        .trust-section {
-          padding: 120px 0;
-          background: linear-gradient(to bottom, #ffffff, #fafafa);
-        }
-
-        .trust-subtitle {
-          text-align: center;
-          font-size: 13px;
-          letter-spacing: 3px;
-          color: #e2725b;
-          margin-bottom: 70px;
-          font-weight: 700;
-        }
-
-        .stat-card {
-          padding: 40px 25px;
-          border-radius: 20px;
-          background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(10px);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-          transition: all 0.4s ease;
-          border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .stat-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
-        }
-
-        .stat-card.highlight {
-          background: linear-gradient(135deg, #fff0f0, #ffffff);
-          border: 1px solid rgba(193, 18, 31, 0.2);
-        }
-
-        .stat-card h2 {
-          font-size: 56px;
-          font-weight: 800;
-          margin-bottom: 10px;
-        }
-
-        .stat-card p {
-          color: #666;
-          font-size: 16px;
-          margin: 0;
-        }
-
-        .gradient-text {
-          background: linear-gradient(90deg, #e2725b, #e2725b);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-
-        @media (max-width: 768px) {
-          .stat-card h2 {
-            font-size: 42px;
-          }
-        }
-      `}</style>
     </section>
   );
 }

@@ -1,0 +1,326 @@
+.galleryPage {
+  background: var(--ds-surface);
+  min-height: 100vh;
+  font-family: var(--font-inter);
+  color: var(--ds-ink);
+}
+
+.galleryHero {
+  padding: 64px 0 48px;
+  background: linear-gradient(135deg, var(--ds-primary-soft) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.heroInner {
+  max-width: 600px;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ds-primary);
+  background: #ffffff;
+  border: 1px solid var(--ds-primary-border);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-family: var(--font-playfair);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: var(--ds-ink);
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+
+.heroSub {
+  font-size: 1rem;
+  color: var(--ds-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.galleryControls {
+  background: #ffffff;
+  border-bottom: 1px solid var(--ds-border);
+  padding: 14px 0;
+  position: sticky;
+  top: var(--ds-nav-height);
+  z-index: 40;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tabsList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ds-border);
+  background: #ffffff;
+  color: var(--ds-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tabBtn:hover {
+  border-color: var(--ds-primary);
+  color: var(--ds-primary);
+}
+
+.tabActive {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+  color: #ffffff;
+}
+
+.tabActive:hover {
+  background: var(--ds-primary-hover);
+  border-color: var(--ds-primary-hover);
+  color: #ffffff;
+}
+
+.tabCount {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary);
+}
+
+.tabActive .tabCount {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--ds-primary-border);
+  border-radius: 999px;
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.galleryGrid {
+  padding: 36px 0 80px;
+}
+
+.gCard {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  background: #ede7e4;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gCard:hover {
+  box-shadow: var(--ds-shadow-md);
+  transform: translateY(-4px);
+  border-color: var(--ds-primary-border);
+}
+
+.gCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gCard:hover img {
+  transform: scale(1.05);
+}
+
+.gOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(23, 20, 33, 0.58) 0%,
+    rgba(23, 20, 33, 0) 55%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.gCard:hover .gOverlay,
+.gCard:focus-visible .gOverlay {
+  opacity: 1;
+}
+
+.gZoomIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  background: rgba(23, 20, 33, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gNum {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 64px 24px;
+  background: #ffffff;
+  border: 1.5px dashed var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 14, 23, 0.94);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lbContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 90vw;
+  max-height: 86vh;
+}
+
+.lbContent img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: var(--ds-radius-md);
+  object-fit: contain;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.5);
+}
+
+.lbCaption {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.lbClose {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2010;
+}
+
+.lbClose:hover {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.lbNav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2010;
+}
+
+.lbNav:hover {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.lbPrev {
+  left: 16px;
+}
+
+.lbNext {
+  right: 16px;
+}
+
+@media (max-width: 767px) {
+  .galleryHero {
+    padding: 44px 0 32px;
+  }
+  .tabBtn {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+  .lbNav {
+    top: auto;
+    bottom: 22px;
+    transform: none;
+  }
+  .lbPrev {
+    left: calc(50% - 58px);
+  }
+  .lbNext {
+    right: calc(50% - 58px);
+  }
+  .lbContent img {
+    max-height: 68vh;
+  }
+}

@@ -1,12 +1,10 @@
 "use client";
 
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Container, Row, Col, Card } from "react-bootstrap";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function MedicalDermatology() {
-  const themeColor = "#767676";
-
   const conditions = [
     {
       title: "Acne & Acne Scars",
@@ -78,11 +76,13 @@ export default function MedicalDermatology() {
 
   return (
     <main>
-      {/* HERO */}
-      <section className="service-hero text-center">
+      <section className="service-category-hero text-center">
         <Container>
-          <h1 className="hero-title">Medical Dermatology in Nashik</h1>
-          <p className="hero-text">
+          <span className="ds-eyebrow">Clinical Care</span>
+          <h1 className="service-category-title">
+            Medical Dermatology in Nashik
+          </h1>
+          <p className="service-category-subtitle">
             Diagnosis and treatment of skin, hair and nail disorders by Dr.
             Aditi Patil, using evidence-based medical dermatology at Derma
             Suite, Nashik.
@@ -90,26 +90,26 @@ export default function MedicalDermatology() {
         </Container>
       </section>
 
-      {/* CONDITIONS GRID */}
       <section className="py-5">
         <Container>
           <Row className="g-4">
-            {conditions.map((item, index) => (
-              <Col md={6} lg={4} key={index}>
-                <Card className="border-0 shadow-sm h-100 condition-card">
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={400}
-                    height={250}
-                    className="img-fluid rounded-top-4"
-                  />
-                  <Card.Body>
-                    <h5 className="fw-bold">{item.title}</h5>
-                    <p className="text-muted">{item.desc}</p>
-                    <ul className="service-list">
-                      {item.points.map((p, i) => (
-                        <li key={i}>{p}</li>
+            {conditions.map((item) => (
+              <Col md={6} lg={4} key={item.title}>
+                <Card className="h-100 service-category-card">
+                  <div className="service-card-img-wrap">
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      width={480}
+                      height={300}
+                    />
+                  </div>
+                  <Card.Body className="p-4">
+                    <h2 className="h5 fw-bold mb-2">{item.title}</h2>
+                    <p style={{ color: "var(--ds-muted)" }}>{item.desc}</p>
+                    <ul className="service-category-list mb-0">
+                      {item.points.map((p) => (
+                        <li key={p}>{p}</li>
                       ))}
                     </ul>
                   </Card.Body>
@@ -120,12 +120,9 @@ export default function MedicalDermatology() {
         </Container>
       </section>
 
-      {/* TREATMENT APPROACH */}
-      <section className="bg-light py-5">
+      <section className="py-5" style={{ background: "var(--ds-surface)" }}>
         <Container>
-          <h2 className="fw-bold text-center mb-4">
-            Our Treatment Approach
-          </h2>
+          <h2 className="fw-bold text-center mb-4">Our Treatment Approach</h2>
           <Row className="g-4 text-center">
             {[
               "Detailed skin, hair & nail examination",
@@ -134,18 +131,15 @@ export default function MedicalDermatology() {
               "Lifestyle & diet guidance",
               "Follow-up for long-term control",
               "Advanced therapies when needed",
-            ].map((step, i) => (
-              <Col md={4} key={i}>
-                <Card className="border-0 shadow-sm p-3 approach-card">
-                  {step}
-                </Card>
+            ].map((step) => (
+              <Col sm={6} md={4} key={step}>
+                <Card className="p-3 service-info-pill-card">{step}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* WHEN TO SEE A DERMATOLOGIST */}
       <section className="py-5">
         <Container>
           <h2 className="fw-bold text-center mb-4">
@@ -159,84 +153,27 @@ export default function MedicalDermatology() {
               "Skin infections not healing",
               "White or dark skin patches",
               "Chronic dandruff or scalp issues",
-            ].map((item, i) => (
-              <Col md={4} key={i}>
-                <Card className="border-0 shadow-sm p-3 warning-card">
-                  {item}
-                </Card>
+            ].map((item) => (
+              <Col sm={6} md={4} key={item}>
+                <Card className="p-3 service-info-pill-card">{item}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="cta-section text-center">
+      <section className="service-category-cta text-center">
         <Container>
           <h2>Healthy Skin Starts with Professional Care</h2>
           <p>
             Book a consultation for accurate diagnosis and appropriate medical
             dermatology treatment tailored to your condition.
           </p>
-          <Link href="/appointment">
-            <Button className="cta-btn">Book Appointment</Button>
+          <Link href="/appointment" className="ds-btn-white">
+            Book Appointment
           </Link>
         </Container>
       </section>
-
-      {/* STYLES */}
-      <style jsx global>{`
-        .service-hero {
-          padding: 90px 0 70px;
-          background: linear-gradient(to right, #fff, ${themeColor}20);
-        }
-
-        .hero-title {
-          font-size: 2.7rem;
-          font-weight: 700;
-          color: ${themeColor};
-        }
-
-        .hero-text {
-          max-width: 650px;
-          margin: 15px auto 0;
-          color: #555;
-        }
-
-        .service-list {
-          padding-left: 18px;
-          color: #555;
-        }
-
-        .condition-card,
-        .approach-card,
-        .warning-card {
-          border-radius: 14px;
-          font-weight: 500;
-        }
-
-        .cta-section {
-          padding: 70px 0;
-          background: linear-gradient(to right, ${themeColor}, #f7b5d0);
-          color: white;
-        }
-
-        .cta-btn {
-          margin-top: 20px;
-          background: white;
-          color: ${themeColor};
-          border: none;
-          padding: 12px 28px;
-          border-radius: 8px;
-          font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-          .hero-title {
-            font-size: 2rem;
-          }
-        }
-      `}</style>
     </main>
   );
 }
