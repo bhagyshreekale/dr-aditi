@@ -1,12 +1,13 @@
 "use client";
 
-import { Container, Row, Col, Button, Card } from "react-bootstrap";
+import { Container, Row, Col } from "react-bootstrap";
 import Link from "next/link";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import TrustStats from "@/components/TrustStats";
 import FeedbackForm from "../components/FeedbackForm";
-import SkinSchool from '@/components/SkinSchool'
-import TrendsSection from '@/components/TrendsSection'
+import SkinSchool from "@/components/SkinSchool";
+import TrendsSection from "@/components/TrendsSection";
+
 export default function Home() {
   const services = [
     {
@@ -28,11 +29,12 @@ export default function Home() {
       description:
         "PRP therapy and medical treatments for hair thinning and baldness.",
       image: "/images/services/hair-loss.webp",
-      link: "/services/hair-loss-treatment",
+      link: "/services/medical-dermatology",
     },
     {
       title: "Acne & Scar Treatment",
-      description:         "Customised acne treatment plans and scar reduction procedures.",
+      description:
+        "Customised acne treatment plans and scar reduction procedures.",
       image: "/images/services/acne-scar.webp",
       link: "/services/medical-dermatology",
     },
@@ -41,7 +43,7 @@ export default function Home() {
       description:
         "Glow-enhancing therapies to restore youthful and healthy skin.",
       image: "/images/services/skin-rejuvenation.webp",
-      link: "/services/surgical-dermatology",
+      link: "/services/cosmetic-dermatology",
     },
     {
       title: "Chemical Peels",
@@ -51,51 +53,67 @@ export default function Home() {
       link: "/services/cosmetic-dermatology",
     },
   ];
+
   return (
     <main>
       {/* HERO SECTION */}
-<section className="funnel-hero animated-hero">
-      <div className="hero-container">
-        <div className="funnel-content-left">
-          
-<h1 className="hero-title">
-  Dermatologist in Nashik
-  <br />
-  Skin, Hair & Aesthetic Care
-</h1>
+      <section className="funnel-hero">
+        <div className="hero-container">
+          <div className="funnel-content-left">
+            <span className="ds-eyebrow">Derma Suite Clinic • Nashik</span>
+            <h1 className="hero-title">
+              Dermatologist in Nashik
+              <br />
+              Skin, Hair &amp; Aesthetic Care
+            </h1>
 
-<p className="hero-subtitle">
-  <b>Derma Suite</b> is a dermatology and cosmetology clinic in Nashik offering treatment for skin, hair, and cosmetic concerns with modern technology, led by <b>Dr. Aditi Patil</b> (MBBS, DDVL).
-</p>
+            <p className="hero-subtitle">
+              <strong>Derma Suite</strong> is a dermatology and cosmetology
+              clinic in Nashik offering treatment for skin, hair, and cosmetic
+              concerns with modern technology, led by{" "}
+              <strong>Dr. Aditi Patil</strong> (MBBS, DDVL).
+            </p>
 
+            <div className="hero-actions">
+              <Link href="/appointment" className="ds-btn-primary">
+                Book Appointment
+              </Link>
+              <Link href="/services" className="ds-btn-outline">
+                Explore Services
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
       {/* SERVICES */}
-      <section className="py-5 services-section">
+      <section className="services-section">
         <Container>
-          <h2 className="services-heading text-center mb-5">
-            Our Dermatology Services in Nashik
-          </h2>
+          <div className="text-center">
+            <span className="ds-eyebrow">What We Offer</span>
+            <h2 className="services-heading">
+              Our Dermatology Services in Nashik
+            </h2>
+            <p className="services-subheading">
+              Evidence-based skin, hair, laser, and aesthetic treatments
+              tailored to your individual needs.
+            </p>
+          </div>
 
           <Row className="g-4">
             {services.map((service, index) => (
               <Col lg={6} key={index}>
-                <div className="service-horizontal-card h-100">
-                  <Row className="g-0 align-items-center h-100">
-                    {/* IMAGE LEFT */}
+                <article className="service-horizontal-card h-100">
+                  <Row className="g-0 align-items-stretch h-100">
                     <Col md={5}>
                       <div className="service-image">
                         <img src={service.image} alt={service.title} />
                       </div>
                     </Col>
 
-                    {/* CONTENT RIGHT */}
-                    <Col md={7}>
+                    <Col md={7} className="d-flex align-items-center">
                       <div className="service-content">
                         <h3 className="service-title">{service.title}</h3>
-
                         <p className="service-description">
                           {service.description}
                         </p>
@@ -105,36 +123,29 @@ export default function Home() {
                       </div>
                     </Col>
                   </Row>
-                </div>
+                </article>
               </Col>
             ))}
           </Row>
+
+          <div className="text-center mt-5">
+            <Link href="/services" className="ds-btn-outline">
+              View All 40+ Treatments →
+            </Link>
+          </div>
         </Container>
       </section>
 
       <WhyChooseUs />
-      {/* PARALLAX SECTION */}
-      {/* <TextParallaxSection
-        imgUrl="/images/services/sp-left.png"
-        subheading="Trusted Dermatology Clinic"
-        heading="Personalised Skin & Hair Care"
-      />
-
-      <TextParallaxSection
-        imgUrl="/images/services/sp-right.png"
-        subheading="Advanced Laser Technology"
-        heading="Safe • Effective • Result-Oriented"
-      /> */}
 
       {/* ABOUT PREVIEW */}
       <section className="about-section py-5">
         <Container>
           <Row className="align-items-center g-5">
-            {/* LEFT CONTENT */}
             <Col lg={6}>
               <span className="about-subtitle">ABOUT US</span>
 
-              <h5 className="about-title">Meet Your Dermatologist in Nashik</h5>
+              <h2 className="about-title">Meet Your Dermatologist in Nashik</h2>
 
               <p className="about-text">
                 <strong>Dr. Aditi Patil</strong> is a dermatologist in Nashik
@@ -147,45 +158,47 @@ export default function Home() {
               <p className="about-text">
                 Dr. Aditi Patil completed her{" "}
                 <strong>
-                  MBBS from Bharati Vidyapeeth Medical College & Hospital,
+                  MBBS from Bharati Vidyapeeth Medical College &amp; Hospital,
                   Sangli
                 </strong>{" "}
-                and her
+                and her{" "}
                 <strong>
-                  {" "}
-                  Diploma in Dermatology & Venereology from Asia Institute of
-                  Hair Transplant, Pune
+                  Diploma in Dermatology &amp; Venereology from Asia Institute
+                  of Hair Transplant, Pune
                 </strong>
-                . She also holds a
+                . She also holds a{" "}
                 <strong>
-                  {" "}
-                  Fellowship in Lasers, Aesthetic Dermatology & Dermatosurgery
+                  Fellowship in Lasers, Aesthetic Dermatology &amp; Dermatosurgery
                 </strong>{" "}
-                from Shivani Skin Care & Cosmetic Clinic, Surat.
+                from Shivani Skin Care &amp; Cosmetic Clinic, Surat.
               </p>
 
               <p className="about-text">
-                She is a registered member of the
+                She is a registered member of the{" "}
                 <strong>
-                  {" "}
-                  Indian Association of Dermatology, Venereology & Leprosy
+                  Indian Association of Dermatology, Venereology &amp; Leprosy
                   (IADVL)
                 </strong>{" "}
-                and a lifetime member of the
-                <strong> Nashik Dermatology Association</strong>, and is
+                and a lifetime member of the{" "}
+                <strong>Nashik Dermatology Association</strong>, and is
                 registered with the <strong>Maharashtra Medical Council</strong>
                 . She has also completed the{" "}
                 <strong>HIV-ART Induction Course approved by NACO</strong>.
               </p>
+
+              <Link href="/about" className="about-cta-btn">
+                Learn More About Dr. Patil
+              </Link>
             </Col>
 
-            {/* RIGHT IMAGE */}
             <Col lg={6}>
               <div className="about-img-bg">
                 <div className="about-img-wrapper">
                   <img
-                    src="/images/gallery/gallery6.webp"
-                    alt="Dr Aditi Patil"
+                    src="/images/gallery/dr-aditi-about.jpg"
+                    alt="Dr. Aditi Patil at Derma Suite Clinic in Nashik"
+                    width="1024"
+                    height="976"
                   />
                 </div>
               </div>
@@ -193,16 +206,21 @@ export default function Home() {
           </Row>
         </Container>
       </section>
+
+      {/* CLINIC PERSPECTIVE & USPs */}
       <section className="info-section">
         <div className="info-container">
-          {/* SECTION HEADER */}
           <div className="info-header">
+<<<<<<< HEAD
             <h2>Advanced Skin, Hair &amp; Laser Care in Nashik</h2>
             <p className="subtitle">Believe in yourself & Stay Beautiful!</p>
+=======
+            <h2>Dermatology Clinic in Nashik</h2>
+            <p className="subtitle">Believe in yourself &amp; Stay Beautiful!</p>
+>>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
           </div>
 
           <div className="info-grid">
-            {/* LEFT COLUMN: PHILOSOPHY */}
             <div className="info-philosophy">
               <h3>Our Perspective</h3>
               <p>
@@ -215,15 +233,14 @@ export default function Home() {
                 than 4 years, we have always focused on an individual’s
                 enhancement and overall health instead of exploiting
                 insecurities about looks. With this philosophy, The Derma Suite
-                Advanced Dermatology & Cosmetology clinic offers a wide range of
-                treatments bringing the latest cutting-edge equipment and
-                metro-city expertise to North Maharashtra, especially Nashik.
+                Advanced Dermatology &amp; Cosmetology clinic offers a wide
+                range of treatments bringing the latest cutting-edge equipment
+                and metro-city expertise to North Maharashtra, especially
+                Nashik.
               </p>
             </div>
 
-            {/* RIGHT COLUMN: EXPERTISE & USPS */}
             <div className="info-features">
-              {/* Feature Card 1 */}
               <div className="feature-card">
                 <h4>Modern Solutions</h4>
                 <p>
@@ -231,20 +248,18 @@ export default function Home() {
                   treatments for skin, hair, and nail problems. Our exclusive
                   USPs include{" "}
                   <b>LASER treatments, Cosmetic Gynaecology, Dermatosurgery,</b>{" "}
-                  and a dedicated
-                  <b> OT for Hair Transplants</b>.
+                  and a dedicated <b>OT for Hair Transplants</b>.
                 </p>
               </div>
 
-              {/* Feature Card 2 */}
               <div className="feature-card highlight-card">
                 <h4>Exclusive Women’s Centre</h4>
                 <p>
                   Derma Suite is a dedicated women’s center comprising an
-                  Advanced Dermatology & Cosmetology clinic, alongside an IVF,
-                  Endoscopy & Laparoscopy centre. Founded and run by female
-                  staff, we strive to provide a pleasant, comfortable, and
-                  secure experience for our female patients.
+                  Advanced Dermatology &amp; Cosmetology clinic, alongside an
+                  IVF, Endoscopy &amp; Laparoscopy centre. Founded and run by
+                  female staff, we strive to provide a pleasant, comfortable,
+                  and secure experience for our female patients.
                 </p>
               </div>
             </div>
@@ -252,13 +267,10 @@ export default function Home() {
         </div>
       </section>
 
-     
-
       {/* PHILOSOPHY SECTION */}
-      <section className="philosophy-section py-5">
+      <section className="philosophy-section">
         <Container>
           <Row className="align-items-center g-5">
-            {/* LEFT SIDE BIG TEXT */}
             <Col lg={6}>
               <div className="philosophy-left">
                 <span className="philosophy-label">OUR PHILOSOPHY</span>
@@ -274,11 +286,10 @@ export default function Home() {
               </div>
             </Col>
 
-            {/* RIGHT SIDE FLOATING CARDS */}
             <Col lg={6}>
               <div className="philosophy-cards">
                 <div className="philosophy-card">
-                  <h5>01. Science-Based Care</h5>
+                  <h3>01. Science-Based Care</h3>
                   <p>
                     Evidence-informed dermatology using modern treatment
                     technology.
@@ -286,15 +297,15 @@ export default function Home() {
                 </div>
 
                 <div className="philosophy-card">
-                  <h5>02. Personalised Approach</h5>
+                  <h3>02. Personalised Approach</h3>
                   <p>
-                    Customised treatments tailored to your unique skin & hair
-                    needs.
+                    Customised treatments tailored to your unique skin &amp;
+                    hair needs.
                   </p>
                 </div>
 
                 <div className="philosophy-card">
-                  <h5>03. Natural-Looking Outcomes</h5>
+                  <h3>03. Natural-Looking Outcomes</h3>
                   <p>Focused on enhancing your appearance without overdoing it.</p>
                 </div>
               </div>
@@ -303,11 +314,11 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="cta-section d-flex align-items-center">
+      {/* CONSULTATION CTA */}
+      <section className="home-cta-section d-flex align-items-center">
         <Container>
           <Row className="align-items-center">
-            {/* LEFT CONTENT */}
-            <Col lg={7} className="text-start">
+            <Col lg={7} className="text-start text-md-start">
               <span className="cta-subtitle">DERMATOLOGIST NASHIK</span>
 
               <h2 className="cta-title">
@@ -315,28 +326,27 @@ export default function Home() {
               </h2>
 
               <p className="cta-text">
-                Book your consultation with <b>Dr. Aditi Patil</b>, dermatologist
-                in Nashik. Our team will understand your skin, hair, or
-                aesthetic concerns and discuss a suitable treatment plan. Care
-                at Derma Suite is personalised and based on your clinical
-                assessment.
+                Book your consultation with <b>Dr. Aditi Patil</b>,
+                dermatologist in Nashik. Our team will understand your skin,
+                hair, or aesthetic concerns and discuss a suitable treatment
+                plan. Care at Derma Suite is personalised and based on your
+                clinical assessment.
               </p>
             </Col>
 
-            {/* RIGHT BUTTON */}
-            <Col lg={5} className="text-lg-end text-start mt-4 mt-lg-0">
-              <button className="cta-btn">REQUEST CONSULTATION</button>
+            <Col lg={5} className="text-lg-end mt-4 mt-lg-0">
+              <Link href="/appointment" className="cta-btn">
+                REQUEST CONSULTATION
+              </Link>
             </Col>
           </Row>
         </Container>
       </section>
 
       <TrustStats />
-
-       <TrendsSection/>
-      <SkinSchool/>
-
-<FeedbackForm/>
+      <TrendsSection />
+      <SkinSchool />
+      <FeedbackForm />
     </main>
   );
 }

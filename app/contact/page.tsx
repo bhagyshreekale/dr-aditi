@@ -1,17 +1,52 @@
 "use client";
+
+import { useState } from "react";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Container, Row, Col, Card, Form } from "react-bootstrap";
 import Link from "next/link";
-import { Form } from "react-bootstrap";
-import FAQSection from '@/components/FAQSection'
+import FAQSection from "@/components/FAQSection";
+import { SITE } from "@/app/seo-config";
+import styles from "@/app/Contact.module.css";
+
 export default function Contact() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!form.name.trim()) {
+      setError("Please enter your full name.");
+      return;
+    }
+    const cleanPhone = form.phone.replace(/\D/g, "");
+    if (cleanPhone.length < 10) {
+      setError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setError("");
+    setSubmitted(true);
+  };
+
+  const whatsappUrl = `https://wa.me/918799505624?text=${encodeURIComponent(
+    `Hello Derma Suite,\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email || "N/A"}\nMessage: ${form.message || "I would like to enquire about a consultation."}`
+  )}`;
+
   return (
-    <main className="contact-page">
+    <main className={styles.contactPage}>
       {/* HERO */}
-      <section className="contact-hero text-center">
+      <section className={`${styles.contactHero} text-center`}>
         <Container>
-          <h1 className="hero-title">Contact Derma Suite Skin Clinic Nashik</h1>
-          <p className="hero-text">
+          <span className="ds-eyebrow">Get In Touch</span>
+          <h1 className={styles.heroTitle}>
+            Contact Derma Suite Skin Clinic Nashik
+          </h1>
+          <p className={styles.heroText}>
             Book a consultation with Dr. Aditi Patil, dermatologist in Nashik,
             or visit our clinic at Old Gangapur Naka for dermatology and
             aesthetic treatments.
@@ -20,39 +55,32 @@ export default function Contact() {
       </section>
 
       {/* CONTACT CARDS */}
-      <section className="contact-section">
+      <section className={styles.contactSection}>
         <Container>
           <Row className="g-4">
             <Col md={4}>
-              <Card className="contact-card h-100 text-center">
+              <Card className={`${styles.contactCard} h-100 text-center`}>
                 <Card.Body>
-                  <div className="icon-circle">
+                  <div className={styles.iconCircle} aria-hidden="true">
                     <FaMapMarkerAlt />
                   </div>
-                  <h5>Visit Us</h5>
-                  <p>
-                    Office No. 4, Dharmaraj Plaza, Old Gangapur Naka, Beside
-                    Adgonkar Gold, Nashik – 422005
-                  </p>
+                  <h2>Visit Us</h2>
+                  <p>{SITE.address}</p>
                 </Card.Body>
               </Card>
             </Col>
 
             <Col md={4}>
-              <Card className="contact-card h-100 text-center">
+              <Card className={`${styles.contactCard} h-100 text-center`}>
                 <Card.Body>
-                  <div className="icon-circle">
+                  <div className={styles.iconCircle} aria-hidden="true">
                     <FaPhoneAlt />
                   </div>
-                  <h5>Call Us</h5>
+                  <h2>Call Us</h2>
                   <p>
-                    <Link
-                      href="tel:+918799505624"
-                      className="contact-phone"
-                      style={{ textDecoration: "none", color: "black" }}
-                    >
-                      +91 8799505624
-                    </Link>
+                    <a href={`tel:${SITE.phone}`} className={styles.contactLink}>
+                      {SITE.phoneDisplay}
+                    </a>
                   </p>
                   <small>Mon – Sat | 10 AM – 7 PM</small>
                 </Card.Body>
@@ -60,20 +88,16 @@ export default function Contact() {
             </Col>
 
             <Col md={4}>
-              <Card className="contact-card h-100 text-center">
+              <Card className={`${styles.contactCard} h-100 text-center`}>
                 <Card.Body>
-                  <div className="icon-circle">
-                    <FaPhoneAlt />
+                  <div className={styles.iconCircle} aria-hidden="true">
+                    <FaEnvelope />
                   </div>
-                  <h5>Email</h5>
+                  <h2>Email</h2>
                   <p>
-                    <Link
-                      href="mailto:draditipatil@outlook.com "
-                      className="contact-email"
-                style={{ textDecoration: "none", color: "black" }}
-                    >
-                  draditipatil@outlook.com
-                    </Link>
+                    <a href={`mailto:${SITE.email}`} className={styles.contactLink}>
+                      {SITE.email}
+                    </a>
                   </p>
                   <small>We aim to reply within 24 hours</small>
                 </Card.Body>
@@ -81,388 +105,252 @@ export default function Contact() {
             </Col>
           </Row>
         </Container>
-        
       </section>
+
       {/* FORM + MAP */}
-      <section className="form-map-section">
+      <section className={styles.formMapSection}>
         <Container>
           <Row className="g-4 align-items-stretch">
-            {/* FORM - COL 6 */}
             <Col lg={6}>
-              <Card className="form-card h-100">
-                <Card.Body>
-                  <h3 className="mb-4">Send Us a Message</h3>
+              <Card className={`${styles.formCard} h-100`}>
+                <Card.Body className="p-3 p-md-4">
+                  <h2 className="mb-3">Send Us a Message</h2>
 
-                  <Form>
-                    <Row className="g-3">
-                      <Col md={12}>
-                        <Form.Group controlId="name">
-                          <Form.Control
-                            type="text"
-                            placeholder="Full Name"
-                            required
-                            className="custom-input"
-                          />
-                        </Form.Group>
-                      </Col>
+                  {error && (
+                    <div className={styles.alertError} role="alert">
+                      {error}
+                    </div>
+                  )}
 
-                      <Col md={6}>
-                        <Form.Group controlId="phone">
-                          <Form.Control
-                            type="tel"
-                            placeholder="Phone Number"
-                            required
-                            className="custom-input"
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      <Col md={6}>
-                        <Form.Group controlId="email">
-                          <Form.Control
-                            type="email"
-                            placeholder="Email Address"
-                            className="custom-input"
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      <Col md={12}>
-                        <Form.Group controlId="message">
-                          <Form.Control
-                            as="textarea"
-                            rows={4}
-                            placeholder="Your Message"
-                            className="custom-input"
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      <Col md={12}>
-                        <Button
-                          className="form-btn w-100 bg-light text-secondary"
-                          type="submit"
+                  {submitted ? (
+                    <div className={styles.alertSuccess} role="status">
+                      <p className="fw-semibold mb-2">
+                        Thank you, {form.name}! Your inquiry is ready.
+                      </p>
+                      <p className="mb-3">
+                        Send it directly via WhatsApp for the fastest response,
+                        or call us at{" "}
+                        <a href={`tel:${SITE.phone}`} className={styles.contactLink}>
+                          {SITE.phoneDisplay}
+                        </a>
+                        .
+                      </p>
+                      <div className="d-flex flex-wrap gap-2">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ds-btn-primary"
                         >
-                          Send Message
-                        </Button>
-                      </Col>
-                    </Row>
-                  </Form>
+                          Send via WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          className="ds-btn-outline"
+                          onClick={() => {
+                            setSubmitted(false);
+                            setForm({ name: "", phone: "", email: "", message: "" });
+                          }}
+                        >
+                          New Message
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <Form onSubmit={handleSubmit} noValidate>
+                      <Row className="g-3">
+                        <Col md={12}>
+                          <Form.Group controlId="contact-name">
+                            <Form.Label className={styles.label}>
+                              Full Name *
+                            </Form.Label>
+                            <Form.Control
+                              type="text"
+                              placeholder="Enter your full name"
+                              required
+                              value={form.name}
+                              onChange={(e) =>
+                                setForm((f) => ({ ...f, name: e.target.value }))
+                              }
+                              className={styles.input}
+                            />
+                          </Form.Group>
+                        </Col>
+
+                        <Col md={6}>
+                          <Form.Group controlId="contact-phone">
+                            <Form.Label className={styles.label}>
+                              Phone Number *
+                            </Form.Label>
+                            <Form.Control
+                              type="tel"
+                              placeholder="10-digit mobile number"
+                              required
+                              value={form.phone}
+                              onChange={(e) =>
+                                setForm((f) => ({ ...f, phone: e.target.value }))
+                              }
+                              className={styles.input}
+                            />
+                          </Form.Group>
+                        </Col>
+
+                        <Col md={6}>
+                          <Form.Group controlId="contact-email">
+                            <Form.Label className={styles.label}>
+                              Email Address
+                            </Form.Label>
+                            <Form.Control
+                              type="email"
+                              placeholder="you@example.com"
+                              value={form.email}
+                              onChange={(e) =>
+                                setForm((f) => ({ ...f, email: e.target.value }))
+                              }
+                              className={styles.input}
+                            />
+                          </Form.Group>
+                        </Col>
+
+                        <Col md={12}>
+                          <Form.Group controlId="contact-message">
+                            <Form.Label className={styles.label}>
+                              Your Message
+                            </Form.Label>
+                            <Form.Control
+                              as="textarea"
+                              rows={4}
+                              placeholder="How can Dr. Aditi Patil help you?"
+                              value={form.message}
+                              onChange={(e) =>
+                                setForm((f) => ({ ...f, message: e.target.value }))
+                              }
+                              className={styles.input}
+                            />
+                          </Form.Group>
+                        </Col>
+
+                        <Col md={12}>
+                          <button type="submit" className="ds-btn-primary w-100">
+                            Send Message
+                          </button>
+                        </Col>
+                      </Row>
+                    </Form>
+                  )}
                 </Card.Body>
               </Card>
             </Col>
 
-            {/* MAP - COL 6 */}
             <Col lg={6}>
-              <div className="map-wrapper h-100">
-            <iframe
-                src="https://www.google.com/maps?q=Office+No.+4+Dharmaraj+Plaza+Old+Gangapur+Naka+Nashik+422005&output=embed"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                title="Derma Suite Clinic Location"
-              ></iframe>
+              <div className={styles.mapWrapper}>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m23!1m12!1m3!1d59992.26468539066!2d73.75955284999999!3d19.986824050000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m8!3e6!4m0!4m5!1s0x3bddeb988dcdaa37%3A0x500baa900951544e!2sDharmaraj%20Plaza%2C%20Yashwant%20Colony%2C%20Nashik%2C%20Maharashtra%20422005!3m2!1d20.0074655!2d73.7701697!5e0!3m2!1sen!2sin!4v1772004337923!5m2!1sen!2sin"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  title="Derma Suite Clinic Location in Nashik"
+                />
               </div>
             </Col>
           </Row>
         </Container>
       </section>
 
-      <section className="clinic-section">
-  <Container>
-    <h3 className="text-center mb-5">Our Clinic Locations</h3>
-
-    <Row className="g-4">
-      
-      {/* Clinic 1 */}
-      <Col md={4}>
-        <Card className="clinic-card h-100 text-center">
-          <Card.Body>
-            <div className="icon-circle">
-              <FaMapMarkerAlt />
-            </div>
-
-            <h5>NextGen Advanced Cosmetic and Dermatology Clinic</h5>
-
-            <p>
-              AB Towers, Dnyandeep Housing Society,<br/>
-              Old Gangapur Naka,<br/>
-              Gangapur Road,<br/>
-              Nashik – 422005
-            </p>
-          </Card.Body>
-        </Card>
-      </Col>
-
-      {/* Clinic 2 */}
-      <Col md={4}>
-        <Card className="clinic-card h-100 text-center">
-          <Card.Body>
-            <div className="icon-circle">
-              <FaMapMarkerAlt />
-            </div>
-
-            <h5>The Smiling Skin</h5>
-            <small>(Available on prior appointment)</small>
-
-            <p className="mt-2">
-              Shop No 12, 1–2 Rashmi Arcade,<br/>
-              Jogging Track Road,<br/>
-              Near Indiranagar,<br/>
-              Sai Nath Nagar,<br/>
-              Nashik
-            </p>
-          </Card.Body>
-        </Card>
-      </Col>
-
-      {/* Clinic 3 */}
-      <Col md={4}>
-        <Card className="clinic-card h-100 text-center">
-          <Card.Body>
-            <div className="icon-circle">
-              <FaMapMarkerAlt />
-            </div>
-
-            <h5>Vardhaman Polyclinic</h5>
-            <small>(Available on prior appointment)</small>
-
-            <p className="mt-2">
-              AB Towers, Dnyandeep Housing Society,<br/>
-              Old Gangapur Naka,<br/>
-              Gangapur Road,<br/>
-              Nashik – 422005
-            </p>
-          </Card.Body>
-        </Card>
-      </Col>
-
-    </Row>
-  </Container>
-</section>
-
-      {/* CTA */}
-
-      <section className="cta-section d-flex align-items-center">
+      {/* OTHER LOCATIONS */}
+      <section className={styles.clinicSection}>
         <Container>
-          <Row className="align-items-center">
-            {/* LEFT CONTENT */}
-       <Col lg={7} className="text-start">
-  <span className="cta-subtitle">ONLINE CONSULTATION</span>
+          <h2 className="text-center mb-5">Our Clinic Locations</h2>
 
-  <h2 className="cta-title">
-    Book an Online Appointment <br /> or Video Consultation
-  </h2>
+          <Row className="g-4">
+            <Col md={4}>
+              <Card className={`${styles.clinicCard} h-100 text-center`}>
+                <Card.Body>
+                  <div className={styles.iconCircle} aria-hidden="true">
+                    <FaMapMarkerAlt />
+                  </div>
+                  <h3>NextGen Advanced Cosmetic and Dermatology Clinic</h3>
+                  <p>
+                    AB Towers, Dnyandeep Housing Society,
+                    <br />
+                    Old Gangapur Naka, Gangapur Road,
+                    <br />
+                    Nashik – 422005
+                  </p>
+                </Card.Body>
+              </Card>
+            </Col>
 
-  <p className="cta-text">
-    Connect with our team from the comfort of your home. Book an online
-    appointment or schedule a video consultation to discuss your skin, hair,
-    or aesthetic concerns and receive professional guidance without visiting
-    the clinic.
-  </p>
-</Col>
+            <Col md={4}>
+              <Card className={`${styles.clinicCard} h-100 text-center`}>
+                <Card.Body>
+                  <div className={styles.iconCircle} aria-hidden="true">
+                    <FaMapMarkerAlt />
+                  </div>
+                  <h3>The Smiling Skin</h3>
+                  <small className="d-block mb-2" style={{ color: "var(--ds-muted)" }}>
+                    (Available on prior appointment)
+                  </small>
+                  <p>
+                    Shop No 12, 1–2 Rashmi Arcade,
+                    <br />
+                    Jogging Track Road, Near Indiranagar,
+                    <br />
+                    Sai Nath Nagar, Nashik
+                  </p>
+                </Card.Body>
+              </Card>
+            </Col>
 
-            {/* RIGHT BUTTON */}
-            <Col lg={5} className="text-lg-end text-start mt-4 mt-lg-0">
-              <button className="cta-btn">REQUEST CONSULTATION</button>
+            <Col md={4}>
+              <Card className={`${styles.clinicCard} h-100 text-center`}>
+                <Card.Body>
+                  <div className={styles.iconCircle} aria-hidden="true">
+                    <FaMapMarkerAlt />
+                  </div>
+                  <h3>Vardhaman Polyclinic</h3>
+                  <small className="d-block mb-2" style={{ color: "var(--ds-muted)" }}>
+                    (Available on prior appointment)
+                  </small>
+                  <p>
+                    AB Towers, Dnyandeep Housing Society,
+                    <br />
+                    Old Gangapur Naka, Gangapur Road,
+                    <br />
+                    Nashik – 422005
+                  </p>
+                </Card.Body>
+              </Card>
             </Col>
           </Row>
         </Container>
-        
       </section>
-<FAQSection/>
 
+      {/* CTA */}
+      <section className="service-category-cta">
+        <Container>
+          <Row className="align-items-center g-4">
+            <Col lg={8} className="text-start">
+              <span className="cta-subtitle">ONLINE CONSULTATION</span>
+              <h2 className="mb-3">
+                Book an Online Appointment or Video Consultation
+              </h2>
+              <p className="mx-0 mb-0">
+                Connect with our team from the comfort of your home. Schedule a
+                video consultation to discuss your skin, hair, or aesthetic
+                concerns.
+              </p>
+            </Col>
+            <Col lg={4} className="text-lg-end text-start">
+              <Link href="/appointment" className="ds-btn-white">
+                Request Consultation
+              </Link>
+            </Col>
+          </Row>
+        </Container>
+      </section>
 
-      {/* STYLES */}
-      <style jsx>{`
-        .contact-page {
-          background: #fafafa;
-        }
-
-        /* HERO */
-        .contact-hero {
-          padding: 110px 0 70px;
-          background: linear-gradient(135deg, #fdeaea, #ffffff);
-        }
-
-        .hero-title {
-          font-size: 2.7rem;
-          font-weight: 700;
-          color: #222;
-        }
-
-        .hero-text {
-          max-width: 650px;
-          margin: 15px auto 0;
-          color: #666;
-        }
-
-        /* CONTACT CARDS */
-        .contact-section {
-          padding: 60px 0;
-        }
-
-        .contact-card {
-          border-radius: 18px;
-          padding: 30px 20px;
-          border: none;
-          background: rgba(255, 255, 255, 0.7);
-          backdrop-filter: blur(10px);
-          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-          transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease;
-        }
-
-        .contact-card:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-        }
-        .contact-card a {
-          color: #f28b8b !important;
-          text-decoration: none !important;
-          font-weight: 500;
-        }
-
-        .contact-card a:hover {
-          color: #e96d6d !important;
-          text-decoration: none !important;
-        }
-
-        .icon-circle {
-          width: 60px;
-          height: 60px;
-          margin: 0 auto 15px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #f28b8b, #f7b5b5);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 24px;
-          color: white;
-        }
-
-        .contact-card a {
-          color: #f28b8b;
-          text-decoration: none;
-          font-weight: 500;
-        }
-        .form-map-section {
-          padding: 40px 0 80px;
-        }
-
-        .form-card {
-          border-radius: 18px;
-          border: none;
-          background: rgba(255, 255, 255, 0.75);
-          backdrop-filter: blur(12px);
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-          padding: 10px;
-        }
-
-        .custom-input {
-          border-radius: 10px;
-          border: 1px solid #eee;
-          padding: 12px 14px;
-          font-size: 0.95rem;
-        }
-
-        .custom-input:focus {
-          border-color: #f28b8b;
-          box-shadow: 0 0 0 0.15rem rgba(242, 139, 139, 0.25);
-        }
-
-        .form-btn {
-          background: linear-gradient(135deg, #f28b8b, #f7b5b5);
-          border: none;
-          padding: 12px;
-          border-radius: 10px;
-          font-weight: 600;
-        }
-
-        .form-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 10px 25px rgba(242, 139, 139, 0.35);
-        }
-
-        .map-wrapper {
-          width: 100%;
-          height: 100%;
-          border-radius: 18px;
-          overflow: hidden;
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .map-wrapper iframe {
-          width: 100%;
-          height: 100%;
-          min-height: 420px;
-          border: 0;
-        }
-
-        @media (max-width: 991px) {
-          .map-wrapper iframe {
-            min-height: 320px;
-          }
-        }
-        /* CTA */
-        .cta-section {
-          padding: 80px 0;
-          background: linear-gradient(135deg, #f28b8b, #f7b5b5);
-          color: white;
-        }
-
-        .cta-btn {
-          margin-top: 20px;
-          background: white;
-          color: #f28b8b;
-          border: none;
-          padding: 14px 32px;
-          border-radius: 10px;
-          font-weight: 600;
-          transition: 0.3s ease;
-        }
-
-        .cta-btn:hover {
-          background: #ffe5e5;
-          transform: translateY(-2px);
-        }
-
-        .clinic-section{
-padding:70px 0;
-background:#fff;
-}
-
-.clinic-card{
-border-radius:18px;
-border:none;
-background:rgba(255,255,255,0.7);
-backdrop-filter:blur(10px);
-box-shadow:0 15px 35px rgba(0,0,0,0.08);
-padding:25px;
-transition:0.3s;
-}
-
-.clinic-card:hover{
-transform:translateY(-6px);
-box-shadow:0 20px 40px rgba(0,0,0,0.12);
-}
-
-        /* MOBILE */
-        @media (max-width: 768px) {
-          .hero-title {
-            font-size: 2.1rem;
-          }
-
-          .map-wrapper {
-            height: 320px;
-          }
-
-          .contact-card {
-            padding: 25px 18px;
-          }
-        }
-      `}</style>
+      <FAQSection />
     </main>
   );
 }

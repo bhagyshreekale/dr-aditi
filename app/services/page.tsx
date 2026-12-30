@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { buildOpenGraph } from "../seo-config";
+import { buildOpenGraph, createServiceSlug } from "../seo-config";
 
 export const metadata = {
   title: "Skin & Hair Treatment Services in Nashik",
@@ -24,7 +24,7 @@ export const metadata = {
 export default function Services() {
   const services = [
     {
-      title: "PEELS",
+      title: "Peels",
       class: "peels",
       items: [
         "Acne peel",
@@ -39,7 +39,7 @@ export default function Services() {
       ],
     },
     {
-      title: "FACIALS",
+      title: "Facials",
       class: "facials",
       items: [
         "Cleanup",
@@ -51,7 +51,7 @@ export default function Services() {
       ],
     },
     {
-      title: "HAIR & SCALP",
+      title: "Hair & Scalp",
       class: "hair",
       items: [
         "Hair transplant",
@@ -63,7 +63,7 @@ export default function Services() {
       ],
     },
     {
-      title: "ENERGY BASED DEVICES",
+      title: "Energy Based Devices",
       class: "energy",
       items: [
         "Q switch laser",
@@ -76,7 +76,7 @@ export default function Services() {
       ],
     },
     {
-      title: "INJECTABLES",
+      title: "Injectables",
       class: "inject",
       items: [
         "IV Glutathione",
@@ -90,7 +90,7 @@ export default function Services() {
       ],
     },
     {
-      title: "OTHER PROCEDURES",
+      title: "Other Procedures",
       class: "other",
       items: [
         "Dermapen Microneedling",
@@ -106,8 +106,7 @@ export default function Services() {
   ];
 
   return (
-    <>
-      {/* Banner Section */}
+    <main>
       <section className="services-banner">
         <div className="banner-overlay">
           <h1>Explore Our Services</h1>
@@ -117,35 +116,25 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services List */}
-      <section className="services-section">
+      <section className="services-index-section">
         <div className="services-container">
-
-          {services.map((cat, index) => (
-            <div key={index} className={`service-column ${cat.class}`}>
-              
-              <h3>{cat.title}</h3>
-
+          {services.map((cat) => (
+            <section key={cat.title} className={`service-column ${cat.class}`}>
+              <h2>{cat.title}</h2>
               <ul>
-                {cat.items.map((item, i) => (
-                  <li key={i} className="service-item">
-                    <Link
-                      href={`/services/${item
-                        .toLowerCase()
-                        .replace(/\s+/g, "-")
-                        .replace(/[()]/g, "")}`}
-                    >
-                      {item} →
+                {cat.items.map((item) => (
+                  <li key={item} className="service-item">
+                    <Link href={`/services/${createServiceSlug(item)}`}>
+                      <span>{item}</span>
+                      <span aria-hidden="true">→</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-
-            </div>
+            </section>
           ))}
-
         </div>
       </section>
-    </>
+    </main>
   );
 }

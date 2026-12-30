@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
 import servicesData from "./data/servicesData";
-import { SITE } from "./seo-config";
+import { SITE, createServiceSlug } from "./seo-config";
 
 export const dynamic = "force-static";
-
-function createSlug(text: string) {
-  return text.toLowerCase().trim().replace(/\s+/g, "-").replace(/[()]/g, "");
-}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticUrls = [
@@ -23,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const serviceUrls = servicesData.map((service) => ({
-    url: `${SITE.url}/services/${createSlug(service.title)}/`,
+    url: `${SITE.url}/services/${createServiceSlug(service.title)}/`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,

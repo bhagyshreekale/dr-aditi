@@ -6,26 +6,13 @@ export const ThemeContext = createContext();
 export const ThemeProvider = ({ children }) => {
   const [dark, setDark] = useState(false);
 
-  // Load saved theme
+  // Keep light mode active since there is no active theme toggle and pages use light surfaces
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") setDark(true);
-  }, []);
-
-  // Apply theme to body
-useEffect(() => {
-  const root = document.documentElement;
-
-  if (dark) {
-    root.classList.add("dark");
-    root.classList.remove("light");
-    localStorage.setItem("theme", "dark");
-  } else {
+    const root = document.documentElement;
     root.classList.add("light");
     root.classList.remove("dark");
     localStorage.setItem("theme", "light");
-  }
-}, [dark]);
+  }, [dark]);
 
   return (
     <ThemeContext.Provider value={{ dark, setDark }}>

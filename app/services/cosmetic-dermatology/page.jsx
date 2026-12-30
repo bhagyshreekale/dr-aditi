@@ -1,12 +1,10 @@
 "use client";
 
-import { Container, Row, Col, Card, Button, Badge } from "react-bootstrap";
+import { Container, Row, Col, Card } from "react-bootstrap";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function CosmeticDermatology() {
-  const themeColor = "#747474"; // 🌸 MAIN WEBSITE COLOR
-
   const services = [
     {
       title: "Botox & Dermal Fillers",
@@ -27,7 +25,7 @@ export default function CosmeticDermatology() {
     },
     {
       title: "Chemical Peels",
-    img: "/images/services/chemical-peel.webp",
+      img: "/images/services/chemical-peel.webp",
       desc: "Dermatologist-grade exfoliation that removes dead skin layers, treats pigmentation and improves acne scars.",
       highlights: [
         "Brighter skin tone",
@@ -44,7 +42,7 @@ export default function CosmeticDermatology() {
     },
     {
       title: "Skin Rejuvenation",
-    img: "/images/services/skin-rejuvenation.webp",
+      img: "/images/services/skin-rejuvenation.webp",
       desc: "Advanced treatments like PRP, medi-facials and laser toning to hydrate, repair and renew damaged skin.",
       highlights: [
         "Deep hydration",
@@ -80,56 +78,59 @@ export default function CosmeticDermatology() {
 
   return (
     <main>
-      {/* HERO */}
-      <section className="service-hero text-center">
+      <section className="service-category-hero text-center">
         <Container>
-          <h1 className="hero-title">Cosmetic Dermatology in Nashik</h1>
-          <p className="hero-text">
+          <span className="ds-eyebrow">Aesthetic Care</span>
+          <h1 className="service-category-title">
+            Cosmetic Dermatology in Nashik
+          </h1>
+          <p className="service-category-subtitle">
             Aesthetic dermatology treatments at Derma Suite, Nashik — Botox,
             fillers, chemical peels and anti-aging care by Dr. Aditi Patil.
           </p>
         </Container>
       </section>
 
-      {/* SERVICES */}
       <section className="py-5">
         <Container>
           {services.map((service, index) => (
             <Row
-              key={index}
-              className={`align-items-center mb-5 ${
+              key={service.title}
+              className={`align-items-center g-4 mb-5 ${
                 index % 2 !== 0 ? "flex-md-row-reverse" : ""
               }`}
             >
               <Col md={6}>
-                <Image
-                  src={service.img}
-                  alt={service.title}
-                  width={500}
-                  height={350}
-                  className="img-fluid rounded-4 shadow-sm"
-                />
+                <div className="service-card-img-wrap rounded-4 shadow-sm border">
+                  <Image
+                    src={service.img}
+                    alt={service.title}
+                    width={600}
+                    height={375}
+                    className="img-fluid"
+                  />
+                </div>
               </Col>
 
               <Col md={6}>
-                <h3 className="fw-bold">{service.title}</h3>
-                <p className="text-muted">{service.desc}</p>
+                <h2 className="h3 fw-bold mb-2">{service.title}</h2>
+                <p style={{ color: "var(--ds-muted)" }}>{service.desc}</p>
 
                 <div className="mb-3">
-                  {service.highlights.map((item, i) => (
-                    <Badge key={i} className="me-2 mb-2 bg-secondary highlight-badge">
+                  {service.highlights.map((item) => (
+                    <span key={item} className="service-highlight-badge">
                       {item}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
 
-                <ul className="service-list">
-                  {service.points.map((point, i) => (
-                    <li key={i}>{point}</li>
+                <ul className="service-category-list">
+                  {service.points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
 
-                <p className="result-text">
+                <p className="mt-2 mb-0" style={{ color: "var(--ds-text)" }}>
                   <strong>Results:</strong> Gradual improvement with collagen
                   stimulation and natural-looking enhancement. Individual
                   results vary.
@@ -140,8 +141,7 @@ export default function CosmeticDermatology() {
         </Container>
       </section>
 
-      {/* AFTERCARE */}
-      <section className="bg-light py-5">
+      <section className="py-5" style={{ background: "var(--ds-surface)" }}>
         <Container>
           <h2 className="fw-bold text-center mb-4">Post-Treatment Care</h2>
           <Row className="g-4 text-center">
@@ -150,94 +150,27 @@ export default function CosmeticDermatology() {
               "Use dermatologist-recommended sunscreen",
               "Follow prescribed skincare routine",
               "Stay hydrated for better healing",
-            ].map((item, i) => (
-              <Col md={3} key={i}>
-                <Card className="border-0 shadow-sm p-3 aftercare-card">
-                  {item}
-                </Card>
+            ].map((item) => (
+              <Col sm={6} lg={3} key={item}>
+                <Card className="p-3 service-info-pill-card">{item}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="cta-section text-center">
+      <section className="service-category-cta text-center">
         <Container>
           <h2>Enhance Your Natural Beauty</h2>
           <p>
             Book your personalized cosmetic consultation today and achieve
             healthy, glowing, youthful skin.
           </p>
-          <Link href="/appointment">
-            <Button className="cta-btn">Book Appointment</Button>
+          <Link href="/appointment" className="ds-btn-white">
+            Book Appointment
           </Link>
         </Container>
       </section>
-
-      {/* STYLES */}
-      <style jsx>{`
-        .service-hero {
-          padding: 90px 0 70px;
-          background: linear-gradient(to right, #fff, ${themeColor}20);
-        }
-
-        .hero-title {
-          font-size: 2.7rem;
-          font-weight: 700;
-          color: ${themeColor};
-        }
-
-        .hero-text {
-          max-width: 650px;
-          margin: 15px auto 0;
-          color: #555;
-        }
-
-        .highlight-badge {
-          background: ${themeColor}; !important
-          padding: 8px 14px;
-          font-weight: 500;
-          border-radius: 20px;
-        }
-
-        .service-list {
-          padding-left: 18px;
-          color: #555;
-        }
-
-        .result-text {
-          margin-top: 10px;
-          color: #444;
-        }
-
-        .aftercare-card {
-          border-radius: 12px;
-          font-weight: 500;
-        }
-
-        .cta-section {
-          padding: 70px 0;
-          background: linear-gradient(to right, ${themeColor}, #f7b5d0);
-          color: white;
-        }
-
-        .cta-btn {
-          margin-top: 20px;
-          background: white;
-          color: ${themeColor};
-          border: none;
-          padding: 12px 28px;
-          border-radius: 8px;
-          font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-          .hero-title {
-            font-size: 2rem;
-          }
-        }
-      `}</style>
     </main>
   );
 }

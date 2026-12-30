@@ -1,12 +1,10 @@
 "use client";
 
-import { Container, Row, Col, Card, Button, Badge } from "react-bootstrap";
+import { Container, Row, Col, Card } from "react-bootstrap";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function LaserTreatment() {
-  const themeColor = "#9c9c9c";
-
   const treatments = [
     {
       title: "Laser Hair Removal",
@@ -80,11 +78,11 @@ export default function LaserTreatment() {
 
   return (
     <main>
-      {/* HERO */}
-      <section className="service-hero text-center">
+      <section className="service-category-hero text-center">
         <Container>
-          <h1 className="hero-title">Laser Treatment in Nashik</h1>
-          <p className="hero-text">
+          <span className="ds-eyebrow">Precision Technology</span>
+          <h1 className="service-category-title">Laser Treatment in Nashik</h1>
+          <p className="service-category-subtitle">
             Medical laser treatments at Derma Suite, Nashik for long-term hair
             reduction, pigmentation, acne scars and skin rejuvenation by Dr.
             Aditi Patil.
@@ -92,45 +90,46 @@ export default function LaserTreatment() {
         </Container>
       </section>
 
-      {/* TREATMENTS */}
       <section className="py-5">
         <Container>
           {treatments.map((item, index) => (
             <Row
-              key={index}
-              className={`align-items-center mb-5 ${
+              key={item.title}
+              className={`align-items-center g-4 mb-5 ${
                 index % 2 !== 0 ? "flex-md-row-reverse" : ""
               }`}
             >
               <Col md={6}>
-                <Image
-                  src={item.img}
-                  alt={item.title}
-                  width={500}
-                  height={350}
-                  className="img-fluid rounded-4 shadow-sm"
-                />
+                <div className="service-card-img-wrap rounded-4 shadow-sm border">
+                  <Image
+                    src={item.img}
+                    alt={item.title}
+                    width={600}
+                    height={375}
+                    className="img-fluid"
+                  />
+                </div>
               </Col>
 
               <Col md={6}>
-                <h3 className="fw-bold">{item.title}</h3>
-                <p className="text-muted">{item.desc}</p>
+                <h2 className="h3 fw-bold mb-2">{item.title}</h2>
+                <p style={{ color: "var(--ds-muted)" }}>{item.desc}</p>
 
                 <div className="mb-3">
-                  {item.highlights.map((h, i) => (
-                    <span key={i} className="highlight-badge me-2 mb-2">
+                  {item.highlights.map((h) => (
+                    <span key={h} className="service-highlight-badge">
                       {h}
                     </span>
                   ))}
                 </div>
 
-                <ul className="service-list">
-                  {item.points.map((p, i) => (
-                    <li key={i}>{p}</li>
+                <ul className="service-category-list">
+                  {item.points.map((p) => (
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
 
-                <p className="result-text">
+                <p className="mt-2 mb-0" style={{ color: "var(--ds-text)" }}>
                   <strong>Sessions Required:</strong> Typically 4–8 sessions for
                   optimal results depending on the condition and skin type.
                 </p>
@@ -140,8 +139,7 @@ export default function LaserTreatment() {
         </Container>
       </section>
 
-      {/* BENEFITS */}
-      <section className="bg-light py-5">
+      <section className="py-5" style={{ background: "var(--ds-surface)" }}>
         <Container>
           <h2 className="fw-bold text-center mb-4">
             Why Choose Laser Treatments?
@@ -154,18 +152,15 @@ export default function LaserTreatment() {
               "Quick recovery time",
               "Suitable for face & body",
               "Long-lasting results",
-            ].map((b, i) => (
-              <Col md={4} key={i}>
-                <Card className="border-0 shadow-sm p-3 benefit-card">
-                  {b}
-                </Card>
+            ].map((b) => (
+              <Col sm={6} md={4} key={b}>
+                <Card className="p-3 service-info-pill-card">{b}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* AFTERCARE */}
       <section className="py-5">
         <Container>
           <h2 className="fw-bold text-center mb-4">Post-Laser Care</h2>
@@ -175,97 +170,27 @@ export default function LaserTreatment() {
               "Use broad-spectrum sunscreen",
               "Do not apply harsh skincare",
               "Keep skin moisturized",
-            ].map((a, i) => (
-              <Col md={3} key={i}>
-                <Card className="border-0 shadow-sm p-3 aftercare-card">
-                  {a}
-                </Card>
+            ].map((a) => (
+              <Col sm={6} lg={3} key={a}>
+                <Card className="p-3 service-info-pill-card">{a}</Card>
               </Col>
             ))}
           </Row>
         </Container>
       </section>
 
-      {/* CTA */}
-      <section className="cta-section text-center">
+      <section className="service-category-cta text-center">
         <Container>
-          <h2>Get Smooth, Clear & Radiant Skin</h2>
+          <h2>Get Smooth, Clear &amp; Radiant Skin</h2>
           <p>
             Book your laser consultation today and start your journey towards
-            flawless skin with advanced dermatology care.
+            healthy, radiant skin with advanced dermatology care.
           </p>
-          <Link href="/appointment">
-            <Button className="cta-btn">Book Appointment</Button>
+          <Link href="/appointment" className="ds-btn-white">
+            Book Appointment
           </Link>
         </Container>
       </section>
-
-      {/* STYLES */}
-      <style jsx global>{`
-        .service-hero {
-          padding: 90px 0 70px;
-          background: linear-gradient(to right, #fff, ${themeColor}20);
-        }
-
-        .hero-title {
-          font-size: 2.7rem;
-          font-weight: 700;
-          color: ${themeColor};
-        }
-
-        .hero-text {
-          max-width: 650px;
-          margin: 15px auto 0;
-          color: #555;
-        }
-
-        .highlight-badge {
-          background-color: ${themeColor};
-          color: #fff;
-          padding: 8px 14px;
-          font-weight: 500;
-          border-radius: 20px;
-          display: inline-block;
-        }
-
-        .service-list {
-          padding-left: 18px;
-          color: #555;
-        }
-
-        .benefit-card,
-        .aftercare-card {
-          border-radius: 12px;
-          font-weight: 500;
-        }
-
-        .result-text {
-          margin-top: 10px;
-          color: #444;
-        }
-
-        .cta-section {
-          padding: 70px 0;
-          background: linear-gradient(to right, ${themeColor}, #f7b5d0);
-          color: white;
-        }
-
-        .cta-btn {
-          margin-top: 20px;
-          background: white;
-          color: ${themeColor};
-          border: none;
-          padding: 12px 28px;
-          border-radius: 8px;
-          font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-          .hero-title {
-            font-size: 2rem;
-          }
-        }
-      `}</style>
     </main>
   );
 }

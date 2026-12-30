@@ -20,7 +20,7 @@ const playfair = Playfair_Display({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const homeTitle =
@@ -75,7 +75,7 @@ const clinicJsonLd = {
   alternateName: SITE.shortName,
   url: SITE.url,
   logo: SITE.logo,
-  image: `${SITE.url}/images/gallery/gallery6.webp`,
+  image: `${SITE.url}/images/gallery/dr-aditi-about.jpg`,
   description:
     "Dermatology and cosmetology clinic in Nashik offering medical dermatology, surgical dermatology, laser and aesthetic treatments by Dr. Aditi Patil.",
   telephone: SITE.phone,
@@ -141,7 +141,7 @@ const physicianJsonLd = {
   "@id": `${SITE.url}/#physician`,
   name: SITE.doctorName,
   url: `${SITE.url}/about/`,
-  image: `${SITE.url}/images/gallery/gallery6.webp`,
+  image: `${SITE.url}/images/gallery/dr-aditi-about.jpg`,
   description:
     "Dr. Aditi Patil is a registered medical practitioner (MBBS, DDVL) practising dermatology at Derma Suite, Nashik.",
   telephone: SITE.phone,
@@ -181,9 +181,14 @@ export default function RootLayout({
       </head>
       <body className={`${playfair.variable} ${inter.variable}`}>
         <ThemeProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
           <Navbar />
 
-          <div style={{ marginTop: "90px" }}>{children}</div>
+          <div id="main-content" className="ds-page-shell" tabIndex={-1}>
+            {children}
+          </div>
 
           <Footer />
           <FloatingSocial />
