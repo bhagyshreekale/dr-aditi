@@ -197,7 +197,7 @@ export default function Home() {
         <div className="info-container">
           {/* SECTION HEADER */}
           <div className="info-header">
-            <h2>Dermatology Clinic in Nashik</h2>
+            <h2>Advanced Skin, Hair &amp; Laser Care in Nashik</h2>
             <p className="subtitle">Believe in yourself & Stay Beautiful!</p>
           </div>
 

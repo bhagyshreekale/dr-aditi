@@ -56,16 +56,16 @@ export default function Footer() {
 
             <ul className="footer-links">
               <li>
-                <Link href="/about">About us</Link>
+                <Link href="/about" style={{ textDecoration: "none" }}>About us</Link>
               </li>
               <li>
-                <Link href="/services">Services</Link>
+                <Link href="/services" style={{ textDecoration: "none" }}>Services</Link>
               </li>
               <li>
-                <Link href="/gallery">Gallery</Link>
+                <Link href="/gallery" style={{ textDecoration: "none" }}>Gallery</Link>
               </li>
               <li>
-                <Link href="/contact">Contact us</Link>
+                <Link href="/contact" style={{ textDecoration: "none" }}>Contact us</Link>
               </li>
             </ul>
           </Col>
@@ -98,6 +98,11 @@ export default function Footer() {
       <style jsx>{`
         .footer {
           padding: 90px 0 30px;
+        }
+
+        .footer a,
+        .footer a:hover {
+          text-decoration: none;
         }
 
         .light {
@@ -174,24 +179,8 @@ export default function Footer() {
           font-family: var(--font-playfair);
         }
 
-        .footer-links a::after {
-          content: "";
-          width: 0;
-          height: 2px;
-          background: #f28b8b;
-          position: absolute;
-          left: 0;
-          bottom: -5px;
-          transition: 0.3s;
-          font-family: var(--font-playfair);
-        }
-
         .footer-links a:hover {
           color: #f28b8b;
-        }
-
-        .footer-links a:hover::after {
-          width: 100%;
         }
 
         .map-card {

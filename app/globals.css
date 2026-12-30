@@ -1183,8 +1183,8 @@ body {
    ========================================= */
 .info-section {
   background-color: #ffffff; /* Deep dark background to match the hero */
-  color: #ffffff;
-  padding: 100px 20px;
+  color: #000000;
+  padding: 10px 20px 100px;
   font-family: sans-serif;
 }
 
@@ -1206,6 +1206,7 @@ body {
   font-size: 2.8rem;
   font-weight: 400;
   margin: 0 0 15px 0;
+  color: #000000;
 }
 
 .info-header .subtitle {
@@ -1309,7 +1310,7 @@ body {
 
 @media (max-width: 768px) {
   .info-section {
-    padding: 60px 15px;
+    padding: 5px 15px 60px;
   }
 
   .info-header h2 {

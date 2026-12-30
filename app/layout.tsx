@@ -3,6 +3,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 import "./globals.css";
 import FloatingSocial from "@/components/FloatingSocial";
+import ChatWidget from "@/components/ChatWidget";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -186,6 +187,7 @@ export default function RootLayout({
 
           <Footer />
           <FloatingSocial />
+          <ChatWidget />
         </ThemeProvider>
       </body>
     </html>
