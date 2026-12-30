@@ -49,30 +49,22 @@ export default function Footer() {
             <h2 className={styles.footerTitle}>Quick Links</h2>
             <ul className={styles.footerLinks}>
               <li>
-<<<<<<< HEAD
-                <Link href="/about" style={{ textDecoration: "none" }}>About us</Link>
-=======
                 <Link href="/">Home</Link>
               </li>
               <li>
                 <Link href="/about">About Us</Link>
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
               </li>
               <li>
-                <Link href="/services" style={{ textDecoration: "none" }}>Services</Link>
+                <Link href="/services">Services</Link>
               </li>
               <li>
-                <Link href="/gallery" style={{ textDecoration: "none" }}>Gallery</Link>
+                <Link href="/gallery">Gallery</Link>
               </li>
               <li>
-<<<<<<< HEAD
-                <Link href="/contact" style={{ textDecoration: "none" }}>Contact us</Link>
-=======
                 <Link href="/appointment">Book Appointment</Link>
               </li>
               <li>
                 <Link href="/contact">Contact Us</Link>
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
               </li>
             </ul>
           </Col>
@@ -103,144 +95,6 @@ export default function Footer() {
           </div>
         </div>
       </Container>
-<<<<<<< HEAD
-
-      <style jsx>{`
-        .footer {
-          padding: 90px 0 30px;
-        }
-
-        .footer a,
-        .footer a:hover {
-          text-decoration: none;
-        }
-
-        .light {
-          background: #f9f6f5;
-          color: #333;
-        }
-
-        .dark {
-          background: #0f0f0f;
-          color: #eee;
-        }
-
-        .footer-row {
-          row-gap: 50px;
-        }
-
-        .footer-title {
-          font-weight: 600;
-          margin-bottom: 25px;
-          position: relative;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-title::after {
-          content: "";
-          width: 45px;
-          height: 3px;
-          background: #f28b8b;
-          position: absolute;
-          bottom: -10px;
-          left: 0;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-text {
-          line-height: 1.8;
-          font-size: 0.95rem;
-          margin-bottom: 25px;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-contact a {
-          display: flex;
-          gap: 12px;
-          margin-bottom: 14px;
-          text-decoration: none;
-          color: inherit;
-          transition: 0.3s;
-          font-size: 0.95rem;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-contact a:hover {
-          color: #f28b8b;
-          transform: translateX(6px);
-        }
-
-        .footer-links {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .footer-links li {
-          margin-bottom: 14px;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-links a {
-          text-decoration: none;
-          color: inherit;
-          position: relative;
-          transition: 0.3s;
-          font-family: var(--font-playfair);
-        }
-
-        .footer-links a:hover {
-          color: #f28b8b;
-        }
-
-        .map-card {
-          border-radius: 18px;
-          overflow: hidden;
-          background: ${dark ? "#1a1a1a" : "#fff"};
-          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-          height: 100%;
-        }
-
-        .map-card iframe {
-          width: 100%;
-          height: 100%;
-          min-height: 260px;
-          border: 0;
-        }
-
-        .footer-bottom {
-          text-align: center;
-          margin-top: 60px;
-          padding-top: 25px;
-          font-size: 0.85rem;
-          font-family: var(--font-playfair);
-          border-top: 1px solid
-            ${dark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)"};
-        }
-
-        /* 📱 MOBILE */
-        @media (max-width: 767px) {
-          .footer {
-            padding: 70px 0 25px;
-            text-align: center;
-          }
-
-          .footer-title::after {
-            left: 50%;
-            transform: translateX(-50%);
-          }
-
-          .footer-contact a {
-            justify-content: center;
-          }
-
-          .map-card iframe {
-            min-height: 220px;
-          }
-        }
-      `}</style>
-=======
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
     </footer>
   );
 }

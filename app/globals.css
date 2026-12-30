@@ -603,16 +603,6 @@ select.form-select::picker-icon {
   padding-left: 16px;
 }
 
-<<<<<<< HEAD
-/* =========================================
-   INFO SECTION WRAPPER
-   ========================================= */
-.info-section {
-  background-color: #ffffff; /* Deep dark background to match the hero */
-  color: #000000;
-  padding: 10px 20px 100px;
-  font-family: sans-serif;
-=======
 @media (max-width: 991px) {
   .services-container {
     grid-template-columns: repeat(2, 1fr);
@@ -871,7 +861,6 @@ select.form-select::picker-icon {
   background-color: var(--ds-surface);
   color: var(--ds-text);
   padding: 88px 24px;
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
 }
 
 .info-container {
@@ -885,19 +874,11 @@ select.form-select::picker-icon {
 }
 
 .info-header h2 {
-<<<<<<< HEAD
-  font-family: var(--font-playfair, serif);
-  font-size: 2.8rem;
-  font-weight: 400;
-  margin: 0 0 15px 0;
-  color: #000000;
-=======
   font-family: var(--font-playfair);
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   font-weight: 600;
   margin: 0 0 10px;
   color: var(--ds-ink);
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
 }
 
 .info-header .subtitle {
@@ -981,11 +962,7 @@ select.form-select::picker-icon {
 
 @media (max-width: 767px) {
   .info-section {
-<<<<<<< HEAD
-    padding: 5px 15px 60px;
-=======
     padding: 56px 16px;
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
   }
   .info-grid {
     grid-template-columns: 1fr;

@@ -211,13 +211,8 @@ export default function Home() {
       <section className="info-section">
         <div className="info-container">
           <div className="info-header">
-<<<<<<< HEAD
-            <h2>Advanced Skin, Hair &amp; Laser Care in Nashik</h2>
-            <p className="subtitle">Believe in yourself & Stay Beautiful!</p>
-=======
             <h2>Dermatology Clinic in Nashik</h2>
             <p className="subtitle">Believe in yourself &amp; Stay Beautiful!</p>
->>>>>>> 9cf765984cded912ab101c6aad62a17264ebd72f
           </div>
 
           <div className="info-grid">
